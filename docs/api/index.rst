@@ -17,3 +17,4 @@ user guide explains how the pieces fit together; start with :doc:`/quickstart`.
    cache
    chunking
    judge
+   workbook

@@ -286,6 +286,26 @@ them. doc2mark gives merged-cell tables in plain Markdown output without a model
 hands scans and pictures to the OCR provider you choose.
 
 
+## Spreadsheets as typed tables
+
+For programs that load spreadsheets into database tables, `read_workbook()` reads a workbook as data
+rather than Markdown: typed columns and rows streamed from the file, merged cells filled in (and marked),
+title and multi-row headers recognised, summary rows flagged, formulas without a stored value flagged
+instead of guessed, hidden parts marked, pictures and charts listed with their anchors. `render_for_model()`
+writes the same tables as text for a language model.
+
+```python
+from doc2mark import read_workbook, render_for_model
+
+with read_workbook("orders.xlsx") as book:
+    for table in book.sheets[0].tables:
+        total = sum(row["Amount"] or 0 for row in table.iter_rows() if not row.summary)
+    prompt_text = render_for_model(book, max_chars=50_000)
+```
+
+Bounded by `WorkbookLimits` (rows, cells, size, time, ...). Details:
+[Spreadsheets as typed tables](https://luisleo526.github.io/doc2mark/workbook.html).
+
 ## OCR
 
 ```python

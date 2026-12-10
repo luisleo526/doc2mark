@@ -132,7 +132,7 @@ Issues = "https://github.com/luisleo526/doc2mark/issues"
 Changelog = "https://github.com/luisleo526/doc2mark/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
-packages = ["doc2mark", "doc2mark.core", "doc2mark.formats", "doc2mark.judge", "doc2mark.ocr", "doc2mark.pipelines", "doc2mark.utils"]
+packages = ["doc2mark", "doc2mark.core", "doc2mark.formats", "doc2mark.judge", "doc2mark.ocr", "doc2mark.pipelines", "doc2mark.utils", "doc2mark.workbook"]
 include-package-data = true
 
 [tool.setuptools.package-data]

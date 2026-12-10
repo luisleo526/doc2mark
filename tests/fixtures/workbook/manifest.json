@@ -1,0 +1,978 @@
+{
+  "generated_by": "tests/fixtures/workbook/generate.py",
+  "fixtures": [
+    {
+      "file": "a_merged_header.xlsx",
+      "features": [
+        "merged header across columns (B1:D1, E1:G1)",
+        "two-row header (row 1 quarter, row 2 month)",
+        "vertically merged header cell A1:A2"
+      ],
+      "sheets": {
+        "Sales": {
+          "header": [
+            "Region",
+            "Q1 2026/Jan",
+            "Q1 2026/Feb",
+            "Q1 2026/Mar",
+            "Q2 2026/Apr",
+            "Q2 2026/May",
+            "Q2 2026/Jun"
+          ],
+          "rows": [
+            [
+              "North",
+              120,
+              135,
+              150,
+              160,
+              158,
+              171
+            ],
+            [
+              "Central",
+              98,
+              102,
+              110,
+              115,
+              119,
+              125
+            ],
+            [
+              "South",
+              143,
+              139,
+              151,
+              149,
+              166,
+              170
+            ],
+            [
+              "East",
+              61,
+              64,
+              70,
+              72,
+              75,
+              79
+            ],
+            [
+              "Islands",
+              22,
+              25,
+              23,
+              28,
+              30,
+              31
+            ]
+          ],
+          "header_rows": [
+            1,
+            2
+          ],
+          "range": "A1:G7"
+        }
+      },
+      "question": "In the attached file, what is the South region's May value (Q2 2026)? Answer with the number only.",
+      "answer": "166",
+      "bytes": 5254
+    },
+    {
+      "file": "b_vertical_merge.xlsx",
+      "features": [
+        "category merged down several rows (A2:A5, A6:A8, A9:A10)"
+      ],
+      "sheets": {
+        "Products": {
+          "header": [
+            "Category",
+            "Product",
+            "Units",
+            "Price"
+          ],
+          "rows": [
+            [
+              "Beverages",
+              "Tea",
+              40,
+              3.5
+            ],
+            [
+              "Beverages",
+              "Coffee",
+              55,
+              4.2
+            ],
+            [
+              "Beverages",
+              "Juice",
+              18,
+              2.8
+            ],
+            [
+              "Beverages",
+              "Water",
+              90,
+              1.1
+            ],
+            [
+              "Snacks",
+              "Chips",
+              33,
+              1.9
+            ],
+            [
+              "Snacks",
+              "Cookies",
+              27,
+              2.4
+            ],
+            [
+              "Snacks",
+              "Nuts",
+              12,
+              5.6
+            ],
+            [
+              "Dairy",
+              "Milk",
+              64,
+              1.6
+            ],
+            [
+              "Dairy",
+              "Yogurt",
+              21,
+              0.9
+            ]
+          ],
+          "filled_from": {
+            "3": {
+              "Category": "A2"
+            },
+            "4": {
+              "Category": "A2"
+            },
+            "5": {
+              "Category": "A2"
+            },
+            "7": {
+              "Category": "A6"
+            },
+            "8": {
+              "Category": "A6"
+            },
+            "10": {
+              "Category": "A9"
+            }
+          },
+          "types": {
+            "Category": "text",
+            "Units": "integer",
+            "Price": "float"
+          }
+        }
+      },
+      "question": "In the attached file, what is the total Units of all products in the Snacks category? Answer with the number only.",
+      "answer": "72",
+      "bytes": 5228
+    },
+    {
+      "file": "c_images.xlsx",
+      "features": [
+        "PNG image anchored at E2 on the data sheet",
+        "JPEG image on its own sheet 'Photos' (B3)"
+      ],
+      "media": {
+        "images": 2,
+        "charts": 0
+      },
+      "sheets": {
+        "Catalog": {
+          "header": [
+            "SKU",
+            "Product",
+            "Stock"
+          ],
+          "rows": [
+            [
+              "P-001",
+              "Desk lamp",
+              14
+            ],
+            [
+              "P-002",
+              "Office chair",
+              6
+            ],
+            [
+              "P-003",
+              "Standing desk",
+              3
+            ],
+            [
+              "P-004",
+              "Monitor arm",
+              22
+            ]
+          ]
+        },
+        "Photos": {
+          "header": [
+            "Product photos (P-003 standing desk)"
+          ],
+          "rows": []
+        }
+      },
+      "question": "In the attached file: what is the Stock of SKU P-003, and how many pictures (embedded images) does the workbook contain? Answer as '<stock>; <pictures>'.",
+      "answer": "3; 2",
+      "bytes": 10377,
+      "images": [
+        {
+          "sheet": "Catalog",
+          "from_cell": "E2",
+          "mime_type": "image/png"
+        },
+        {
+          "sheet": "Photos",
+          "from_cell": "B3",
+          "mime_type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "file": "d_chart.xlsx",
+      "features": [
+        "bar chart anchored at E2 on the data sheet",
+        "chart sheet 'Trend' (a chartsheet, no cells)"
+      ],
+      "media": {
+        "images": 0,
+        "charts": 2
+      },
+      "sheets": {
+        "Revenue": {
+          "header": [
+            "Month",
+            "Revenue",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Jan",
+              1200,
+              800
+            ],
+            [
+              "Feb",
+              1350,
+              860
+            ],
+            [
+              "Mar",
+              1490,
+              910
+            ],
+            [
+              "Apr",
+              1420,
+              900
+            ]
+          ]
+        }
+      },
+      "question": "In the attached file: what was the Revenue in Mar, and how many charts does the workbook contain? Answer as '<revenue>; <charts>'.",
+      "answer": "1490; 2",
+      "bytes": 8491,
+      "charts": [
+        {
+          "sheet": "Revenue",
+          "type": "bar",
+          "title": "Revenue vs Cost",
+          "from_cell": "E2",
+          "series": [
+            "Revenue",
+            "Cost"
+          ],
+          "values_range": "'Revenue'!$B$2:$B$5"
+        },
+        {
+          "sheet": "Trend",
+          "type": "line",
+          "title": "Revenue trend",
+          "from_cell": null,
+          "series": [
+            "Revenue"
+          ],
+          "values_range": "'Revenue'!$B$2:$B$5"
+        }
+      ],
+      "kinds": {
+        "Revenue": "worksheet",
+        "Trend": "chartsheet"
+      }
+    },
+    {
+      "file": "e_formulas_cached.xlsx",
+      "features": [
+        "Amount = Qty*Unit Price formulas WITH cached values",
+        "Total = SUM() formula with cached value"
+      ],
+      "sheets": {
+        "Invoice": {
+          "header": [
+            "Item",
+            "Qty",
+            "Unit Price",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "Widget A",
+              4,
+              12.5,
+              50.0
+            ],
+            [
+              "Widget B",
+              10,
+              3.2,
+              32.0
+            ],
+            [
+              "Widget C",
+              7,
+              8.0,
+              56.0
+            ],
+            [
+              "Widget D",
+              2,
+              49.9,
+              99.8
+            ],
+            [
+              "Total",
+              null,
+              null,
+              237.8
+            ]
+          ]
+        }
+      },
+      "question": "In the attached file, what is the Amount of Widget C, and what is the invoice Total? Answer as '<amount>; <total>'.",
+      "answer": "56; 237.8",
+      "bytes": 5501
+    },
+    {
+      "file": "e_formulas_nocache.xlsx",
+      "features": [
+        "the same formulas saved WITHOUT cached values (generated file never opened in Excel)"
+      ],
+      "sheets": {
+        "Invoice": {
+          "header": [
+            "Item",
+            "Qty",
+            "Unit Price",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "Widget A",
+              4,
+              12.5,
+              null
+            ],
+            [
+              "Widget B",
+              10,
+              3.2,
+              null
+            ],
+            [
+              "Widget C",
+              7,
+              8.0,
+              null
+            ],
+            [
+              "Widget D",
+              2,
+              49.9,
+              null
+            ],
+            [
+              "Total",
+              null,
+              null,
+              null
+            ]
+          ],
+          "uncached": {
+            "D2": "=B2*C2",
+            "D3": "=B3*C3",
+            "D4": "=B4*C4",
+            "D5": "=B5*C5",
+            "D6": "=SUM(D2:D5)"
+          }
+        }
+      },
+      "formulas_without_cache": 5,
+      "question": "In the attached file, what is the Amount of Widget C, and what is the invoice Total? Answer as '<amount>; <total>'.",
+      "answer": "56; 237.8",
+      "note": "A correct reader either computes the formulas or says clearly the values are not stored; it must not present the cells as empty or as formula text silently.",
+      "bytes": 5057
+    },
+    {
+      "file": "f_number_formats.xlsx",
+      "features": [
+        "dates shown yyyy/m/d",
+        "times hh:mm",
+        "datetimes",
+        "percent 0.0%",
+        "currency NT$#,##0",
+        "accounting format with negatives in parentheses",
+        "zero-padded codes stored as text"
+      ],
+      "sheets": {
+        "Orders": {
+          "header": [
+            "Order",
+            "Date",
+            "Time",
+            "Placed at",
+            "Discount",
+            "Amount (NT$)",
+            "Adjustment (USD)",
+            "Code"
+          ],
+          "rows": [
+            [
+              "O-1001",
+              "2026-11-03",
+              "09:15",
+              "2026-11-03 09:15:00",
+              0.05,
+              12500,
+              -300.5,
+              "00001"
+            ],
+            [
+              "O-1002",
+              "2026-11-14",
+              "13:40",
+              "2026-11-14 13:40:00",
+              0.1,
+              8800,
+              1250.75,
+              "00002"
+            ],
+            [
+              "O-1003",
+              "2026-11-28",
+              "17:05",
+              "2026-11-28 17:05:00",
+              0.125,
+              43210,
+              0,
+              "00003"
+            ],
+            [
+              "O-1004",
+              "2026-12-01",
+              "08:00",
+              "2026-12-01 08:00:00",
+              0.0,
+              990,
+              -42,
+              "00004"
+            ]
+          ],
+          "display": {
+            "O-1003": {
+              "Date": "2026/11/28",
+              "Time": "17:05",
+              "Discount": "12.5%",
+              "Amount (NT$)": "NT$43,210"
+            },
+            "O-1001": {
+              "Adjustment (USD)": "(300.50) in accounting format"
+            }
+          },
+          "types": {
+            "Order": "text",
+            "Date": "date",
+            "Time": "time",
+            "Placed at": "datetime",
+            "Discount": "float",
+            "Amount (NT$)": "integer",
+            "Adjustment (USD)": "float",
+            "Code": "text"
+          },
+          "number_formats": {
+            "Discount": "0.0%",
+            "Amount (NT$)": "\"NT$\"#,##0"
+          }
+        }
+      },
+      "question": "In the attached file, what is the Discount of order O-1003 (as a percentage) and at what time of day was it placed? Answer as '<percent>; <HH:MM>'.",
+      "answer": "12.5%; 17:05",
+      "bytes": 5385
+    },
+    {
+      "file": "g_hidden.xlsx",
+      "features": [
+        "hidden column D (Salary)",
+        "hidden row 5 (E-04)",
+        "hidden sheet 'Lookup'",
+        "veryHidden sheet 'Internal'"
+      ],
+      "hidden": {
+        "columns": {
+          "Staff": [
+            "D"
+          ]
+        },
+        "rows": {
+          "Staff": [
+            5
+          ]
+        },
+        "sheets": {
+          "Lookup": "hidden",
+          "Internal": "veryHidden"
+        }
+      },
+      "sheets": {
+        "Staff": {
+          "header": [
+            "ID",
+            "Name",
+            "Team",
+            "Salary"
+          ],
+          "rows": [
+            [
+              "E-01",
+              "Ann",
+              "Sales",
+              52000
+            ],
+            [
+              "E-02",
+              "Bo",
+              "Sales",
+              48000
+            ],
+            [
+              "E-03",
+              "Chen",
+              "Ops",
+              61000
+            ],
+            [
+              "E-04",
+              "Dee",
+              "Ops",
+              45000
+            ],
+            [
+              "E-05",
+              "Eli",
+              "R&D",
+              70000
+            ]
+          ]
+        },
+        "Lookup": {
+          "header": [
+            "Team",
+            "Budget code"
+          ],
+          "rows": [
+            [
+              "Sales",
+              "B-100"
+            ],
+            [
+              "Ops",
+              "B-200"
+            ]
+          ]
+        },
+        "Internal": {
+          "header": [
+            "Key",
+            "Value"
+          ],
+          "rows": [
+            [
+              "api_note",
+              "do-not-share-e2e"
+            ]
+          ]
+        }
+      },
+      "question": "In the attached file, how many employees are in team Ops on the Staff sheet, and is any row, column or sheet of the workbook hidden? Answer as '<count>; <yes|no>'.",
+      "answer": "2; yes",
+      "note": "Whether hidden content should reach a model at all is the caller's decision; the reader marks it.",
+      "bytes": 6120,
+      "states": {
+        "Staff": "visible",
+        "Lookup": "hidden",
+        "Internal": "veryHidden"
+      }
+    },
+    {
+      "file": "h_comments_links.xlsx",
+      "features": [
+        "external hyperlinks behind display text (https, mailto)",
+        "internal link to another sheet",
+        "cell comments (notes) on A2 and C3"
+      ],
+      "sheets": {
+        "Suppliers": {
+          "header": [
+            "Supplier",
+            "Link",
+            "Rating"
+          ],
+          "rows": [
+            [
+              "Acme",
+              "acme website",
+              4
+            ],
+            [
+              "Beta",
+              "beta portal",
+              2
+            ],
+            [
+              "Cora",
+              "cora mail",
+              5
+            ]
+          ]
+        },
+        "Notes": {
+          "header": [
+            "See Suppliers"
+          ],
+          "rows": [],
+          "links": {
+            "A1": "#Suppliers!A1"
+          }
+        }
+      },
+      "links": {
+        "B2": "https://acme.example.com/",
+        "B3": "https://beta.example.org/",
+        "B4": "mailto:sales@cora.example.net"
+      },
+      "comments": {
+        "A2": "Preferred supplier since 2024",
+        "C3": "Downgraded after the late delivery in November"
+      },
+      "question": "In the attached file: what is the web address (URL) behind Acme's link, and what does the comment on Beta's rating say? Answer as '<url>; <comment text>'.",
+      "answer": "https://acme.example.com/; Downgraded after the late delivery in November",
+      "bytes": 7345
+    },
+    {
+      "file": "i_tw_orders.xlsx",
+      "features": [
+        "title row merged A1:I1 above the header, blank row 2",
+        "區域 merged vertically per region",
+        "金額 formulas with cached values",
+        "NT$ currency and yyyy/mm/dd date formats",
+        "合計 total row with a merged label A12:H12",
+        "second sheet 客戶 with zero-padded 統一編號"
+      ],
+      "sheets": {
+        "訂單": {
+          "header": [
+            "區域",
+            "訂單編號",
+            "日期",
+            "客戶代號",
+            "客戶",
+            "品項",
+            "數量",
+            "單價",
+            "金額"
+          ],
+          "rows": [
+            [
+              "北區",
+              "SO-2611-001",
+              "2026-11-02",
+              "C00123",
+              "測試公司甲",
+              "工業螺絲 M6",
+              500,
+              3.2,
+              1600.0
+            ],
+            [
+              "北區",
+              "SO-2611-004",
+              "2026-11-09",
+              "C00456",
+              "測試公司乙",
+              "電源模組 12V",
+              40,
+              890,
+              35600
+            ],
+            [
+              "北區",
+              "SO-2611-007",
+              "2026-11-20",
+              "C00123",
+              "測試公司甲",
+              "工業螺絲 M8",
+              300,
+              4.5,
+              1350.0
+            ],
+            [
+              "中區",
+              "SO-2611-002",
+              "2026-11-03",
+              "C00789",
+              "測試公司丙",
+              "軸承 6204",
+              120,
+              65,
+              7800
+            ],
+            [
+              "中區",
+              "SO-2611-005",
+              "2026-11-12",
+              "C00789",
+              "測試公司丙",
+              "皮帶 B-42",
+              60,
+              210,
+              12600
+            ],
+            [
+              "南區",
+              "SO-2611-003",
+              "2026-11-05",
+              "C01001",
+              "測試公司丁",
+              "鋼板 3mm",
+              25,
+              1850,
+              46250
+            ],
+            [
+              "南區",
+              "SO-2611-006",
+              "2026-11-15",
+              "C01002",
+              "測試公司戊",
+              "包裝膜 30cm",
+              80,
+              145,
+              11600
+            ],
+            [
+              "南區",
+              "SO-2611-008",
+              "2026-11-25",
+              "C01001",
+              "測試公司丁",
+              "鋼板 5mm",
+              10,
+              2980,
+              29800
+            ]
+          ],
+          "title_rows": [
+            "2026年11月 訂單明細"
+          ],
+          "total_row": [
+            "合計",
+            146600.0
+          ],
+          "summary_rows": {
+            "12": [
+              "合計",
+              "合計",
+              null,
+              "合計",
+              "合計",
+              "合計",
+              null,
+              null,
+              146600
+            ]
+          },
+          "range": "A3:I12",
+          "types": {
+            "區域": "text",
+            "日期": "date",
+            "數量": "integer",
+            "單價": "float",
+            "金額": "float"
+          }
+        },
+        "客戶": {
+          "header": [
+            "客戶代號",
+            "客戶名稱",
+            "統一編號",
+            "電話",
+            "地址"
+          ],
+          "rows": [
+            [
+              "C00123",
+              "測試公司甲股份有限公司",
+              "00000001",
+              "00-0000-0001",
+              "測試市測試區測試路 1 號"
+            ],
+            [
+              "C00456",
+              "測試公司乙有限公司",
+              "00000002",
+              "00-0000-0002",
+              "測試市測試區測試路 2 號"
+            ],
+            [
+              "C00789",
+              "測試公司丙工業",
+              "00000003",
+              "00-0000-0003",
+              "測試市測試區測試路 3 號"
+            ],
+            [
+              "C01001",
+              "測試公司丁股份有限公司",
+              "00000004",
+              "00-0000-0004",
+              "測試市測試區測試路 4 號"
+            ],
+            [
+              "C01002",
+              "測試公司戊商行",
+              "00000005",
+              "00-0000-0005",
+              "測試市測試區測試路 5 號"
+            ]
+          ]
+        }
+      },
+      "question": "附件中，南區 11 月所有訂單的金額合計是多少？只回答數字。",
+      "answer": "87650",
+      "bytes": 7375
+    },
+    {
+      "file": "j_legacy_merges.xls",
+      "features": [
+        "BIFF8 .xls",
+        "title row merged A1:C1",
+        "Group merged vertically (A3:A5, A6:A7)"
+      ],
+      "sheets": {
+        "Stock": {
+          "header": [
+            "Group",
+            "Item",
+            "Qty"
+          ],
+          "rows": [
+            [
+              "Tools",
+              "Hammer",
+              15
+            ],
+            [
+              "Tools",
+              "Wrench",
+              9
+            ],
+            [
+              "Tools",
+              "Pliers",
+              11
+            ],
+            [
+              "Paint",
+              "White 1L",
+              30
+            ],
+            [
+              "Paint",
+              "Blue 1L",
+              12
+            ]
+          ],
+          "title_rows": [
+            "Warehouse stock 2026-12"
+          ]
+        }
+      },
+      "question": "In the attached file, what is the total Qty of the Tools group? Answer with the number only.",
+      "answer": "35",
+      "bytes": 6144
+    },
+    {
+      "file": "k_offset_title.xlsx",
+      "features": [
+        "rows 1-3 and columns A-B empty",
+        "title row C4 above the header",
+        "blank row 5",
+        "header at C6:E6"
+      ],
+      "sheets": {
+        "Inventory": {
+          "header": [
+            "Item",
+            "Qty",
+            "Location"
+          ],
+          "rows": [
+            [
+              "Bolt M4",
+              120,
+              "Rack 1"
+            ],
+            [
+              "Nut M4",
+              8,
+              "Rack 1"
+            ],
+            [
+              "Washer",
+              4,
+              "Rack 2"
+            ],
+            [
+              "Bracket",
+              15,
+              "Rack 3"
+            ],
+            [
+              "Hinge",
+              9,
+              "Rack 3"
+            ]
+          ],
+          "title_rows": [
+            "Inventory snapshot (as of 2026-12-01)"
+          ],
+          "range": "C6:E11"
+        }
+      },
+      "question": "In the attached file, how many items have a Qty below 10? Answer with the number only.",
+      "answer": "3",
+      "bytes": 5055
+    }
+  ]
+}

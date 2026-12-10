@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`read_workbook()` and `render_for_model()`: spreadsheets as typed tables.** A new, separate API for
+  programs that build database tables from a workbook and also give it to a language model, from one parse
+  and one set of rules (`docs/workbook.rst`). `read_workbook(path_or_stream, *, limits=None)` returns every
+  sheet's tables (title rows, multi-row headers joined with `/`, typed columns with a number-format hint,
+  summary rows) with rows streamed from the file by `Table.iter_rows()`: original row numbers, values at
+  full precision (`3.2`, not the displayed `NT$3`; text codes keep their leading zeros; 1900 and 1904 dates;
+  errors typed as `CellError`), merged values filled into every covered cell whose column holds that kind of
+  value (with the source cell in `filled_from`), formulas saved without a result as `None` plus their formula
+  text, hidden rows flagged, comments and hyperlinks per cell. Sheets also list their state (hidden and very
+  hidden sheets are read and marked), hidden rows and columns, merges, pictures (anchor cells, MIME type from
+  the bytes, size; bytes on request; pictures placed in a cell too) and charts (type, title, anchor, series
+  ranges and stored values).
+  `.xlsx`, `.xlsm`, `.xls` (through LibreOffice), `.csv` and `.tsv`. Sheet XML is parsed as a stream (a
+  50,000 x 20 workbook is read in full in about 4 s with a peak of about 60 MiB), and `WorkbookLimits`
+  bounds rows, columns, cells, merges, annotations, value size, uncompressed size, picture bytes, sheets and
+  reading time; exceeding one raises `WorkbookLimitError` naming it. Damaged or hostile files (zip bombs,
+  DTDs and entities, deep nesting, rows out of order, parts outside the package) raise
+  `InvalidWorkbookError`. `WORKBOOK_SCHEMA_VERSION` (1) can be pinned. The existing loaders and their
+  output are unchanged.
+
 ### Fixed
 - **Pin PyMuPDF below 2 until doc2mark supports 2.x.** Fresh doc2mark 0.7.2 installs on Python 3.11
   and later pulled in PyMuPDF 2.1 and mishandled tables, rotated pages and image bands.

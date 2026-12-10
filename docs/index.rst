@@ -69,6 +69,7 @@ TypeSafe, runs only when you turn that on.
    output
    pdf
    tables
+   workbook
    images
    ocr
    ocr_policy
