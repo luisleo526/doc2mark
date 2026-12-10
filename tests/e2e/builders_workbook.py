@@ -192,6 +192,21 @@ def _write(path: Path, data: bytes) -> Path:
     return path
 
 
+def _with_part(path: Path, part: str, xml: str, rel_type: str, target: str, sheet: str = "") -> Path:
+    """An .xlsx whose workbook (or, with ``sheet``, whose sheet) has one more related part."""
+    rel = f'<Relationship Id="rId9" Type="{REL}/{rel_type}" Target="{target}"/>'
+    if sheet:
+        return package(path, sheet, parts={part: xml}, sheet_rels=f'<Relationships xmlns="{PKG}">{rel}</Relationships>')
+    return package(path, worksheet(SMALL), parts={part: xml},
+                   workbook_rels=f'<Relationships xmlns="{PKG}"><Relationship Id="rId1" Type="{REL}/worksheet" '
+                                 f'Target="worksheets/sheet1.xml"/>{rel}</Relationships>')
+
+
+def _check_tsv(result: dict) -> None:
+    _check_small(result)
+    assert result["sheets"][0]["tables"][0]["columns"][1]["type"] == "integer", result
+
+
 HOSTILE = [
     Hostile("zip_bomb", lambda d: _bomb(d, "bomb.xlsx", 120 << 20), "WorkbookLimitError", "max_total_bytes",
             ("--limit", "max_total_bytes=100000000")),
@@ -285,21 +300,6 @@ HOSTILE = [
     Hostile("csv_with_nul_bytes", lambda d: _write(d / "nul.csv", b"Item,Qty\nBo\x00lt,3\nNut,5\n"),
             check=_check_small),
 ]
-
-
-def _with_part(path: Path, part: str, xml: str, rel_type: str, target: str, sheet: str = "") -> Path:
-    """An .xlsx whose workbook (or, with ``sheet``, whose sheet) has one more related part."""
-    rel = f'<Relationship Id="rId9" Type="{REL}/{rel_type}" Target="{target}"/>'
-    if sheet:
-        return package(path, sheet, parts={part: xml}, sheet_rels=f'<Relationships xmlns="{PKG}">{rel}</Relationships>')
-    return package(path, worksheet(SMALL), parts={part: xml},
-                   workbook_rels=f'<Relationships xmlns="{PKG}"><Relationship Id="rId1" Type="{REL}/worksheet" '
-                                 f'Target="worksheets/sheet1.xml"/>{rel}</Relationships>')
-
-
-def _check_tsv(result: dict) -> None:
-    _check_small(result)
-    assert result["sheets"][0]["tables"][0]["columns"][1]["type"] == "integer", result
 
 
 def _letters(number: int) -> str:

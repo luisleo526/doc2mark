@@ -361,7 +361,9 @@ def test_east_asian_built_in_date_format(tmp_path):
         for item in source.infolist():
             data = source.read(item.filename)
             if item.filename == "xl/styles.xml":  # the format as a zh-TW Excel stores it: built-in number 31 only
-                data = re.sub(rb"<numFmts.*?</numFmts>", b"", data).replace(b'numFmtId="164"', b'numFmtId="31"')
+                number = re.search(rb'numFmtId="(\d+)" formatCode="yyyy&quot;', data).group(1)
+                data = re.sub(rb"<numFmts.*?</numFmts>", b"", data)
+                data = data.replace(b'numFmtId="' + number + b'"', b'numFmtId="31"')
             target.writestr(item, data)
     with read_workbook(patched) as book:
         table = only_table(book)
