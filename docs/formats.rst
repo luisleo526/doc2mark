@@ -110,7 +110,8 @@ sheet without them is a plain Markdown table; a range whose top-left cell is emp
 empty rows and columns are dropped; a single-cell row above the table becomes a paragraph only
 when it is merged across the table or separated by a blank row. ``metadata.sheet_names`` lists
 every sheet in workbook order and ``metadata.total_cells`` counts the cells that show a value, in
-all sheets.
+all sheets. To read a spreadsheet as typed data (stored values, filled merged cells, summary rows,
+hidden parts marked) rather than as Markdown, use :func:`~doc2mark.read_workbook` (:doc:`workbook`).
 
 **Pictures.** With ``extract_images=True`` and no OCR, each picture is embedded in the Markdown as
 a ``data:`` URI image, is an ``image`` item of ``json_content``, and is listed in

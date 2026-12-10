@@ -277,12 +277,13 @@ class _SheetSource:
         cursor, self._parked = self._parked, None
         if cursor is not None:
             if cursor.position < first:
-                cursor.clock = Clock(self.limits)
+                cursor.clock.restart()
                 return cursor
             cursor.close()
         return _Cursor(self)
 
     def release(self, cursor: _Cursor, finished: bool) -> None:
+        cursor.clock.pause()
         if finished and self._parked is None:
             self._parked = cursor
         else:

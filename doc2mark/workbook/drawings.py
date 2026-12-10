@@ -121,8 +121,11 @@ def _chart(package: Package, part: str, sheet: str, corners: Dict[str, Dict[str,
 
     def end(tag, text):
         path.pop()
-        if tag in ("t", "v") and "title" in path and "plotArea" not in path and "legend" not in path:
-            title.append(text)
+        if "title" in path and "plotArea" not in path and "legend" not in path:
+            if tag in ("t", "v"):
+                title.append(text)
+            elif tag == "p":
+                title.append(" ")
         elif "ser" in path and series:
             _series_value(series[-1], path[path.index("ser") + 1:], tag, text)
 

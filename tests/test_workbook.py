@@ -182,11 +182,12 @@ def test_rule5_hidden_sheets_rows_and_columns_are_read_and_marked(tmp_path):
     with read_workbook(save(wb, tmp_path)) as book:
         staff, lookup, internal = book.sheets
         rows = list(staff.tables[0].iter_rows())
+        secret_row = next(internal.tables[0].iter_rows())
         text = render_for_model(book)
     assert (staff.hidden_rows, staff.hidden_columns) == ((3,), ("C",))
     assert [row.hidden for row in rows] == [False, True, False] and rows[1].values == ("E2", "Bo", 2)
     assert (lookup.state, internal.state) == ("hidden", "veryHidden")
-    assert next(internal.tables[0].iter_rows()).values == ("note", "secret")
+    assert secret_row.values == ("note", "secret")
     assert "this sheet is hidden" in text and "very hidden" in text and "hidden rows: 3" in text
 
 

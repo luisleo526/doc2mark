@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import datetime
 import io
+from itertools import islice
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 from openpyxl.utils import get_column_letter
@@ -43,7 +44,7 @@ def render_for_model(workbook: Workbook, *, max_chars: Optional[int] = None) -> 
             head += "".join(f"- {note}\n" for note in _table_notes(table))
             parts.append(head)
             parts.append(_Body(table))
-    fixed = sum(len(part) for part in parts if isinstance(part, str))
+    fixed = sum(len(part) for part in parts if isinstance(part, str)) + len(parts)  # and the line breaks between
     bodies = [part for part in parts if isinstance(part, _Body)]
     if max_chars is None:
         for body in bodies:
@@ -78,7 +79,11 @@ class _Body:
         used = len(lines[0])
         reserve = len(_CUT.format(f"{table.row_count:,}")) + 1
         shown = 0
-        if budget is None or used + reserve <= budget:
+        if budget is not None and used + reserve > budget:  # not even the column names fit
+            notice = _CUT.format(f"{table.row_count:,}") + "\n"
+            self.text = notice if len(notice) <= budget else ""
+            return len(self.text)
+        if table.row_count:
             for row in table.iter_rows():
                 buffer.seek(0)
                 buffer.truncate()
@@ -92,9 +97,7 @@ class _Body:
         if shown < table.row_count:
             lines.append(_CUT.format(f"{table.row_count - shown:,}") + "\n")
         self.text = "".join(lines)
-        if budget is not None and len(self.text) > budget:
-            self.text = ""
-        return len(self.text) + 1
+        return len(self.text)
 
 
 def _text(value: CellValue) -> str:
@@ -129,9 +132,11 @@ def _quoted(text: str, limit: int = 120) -> str:
     return '"' + _one_line(text, limit).replace('"', "'") + '"'
 
 
-def _listed(items: Sequence[str], what: str) -> str:
+def _listed(items: Sequence[str], what: str, count: Optional[int] = None) -> str:
+    """The first items, and how many more there are of ``count`` (default: of ``items``)."""
+    count = len(items) if count is None else count
     shown = "; ".join(items[:_LISTED])
-    return shown + (f"; and {len(items) - _LISTED} more {what}" if len(items) > _LISTED else "")
+    return shown + (f"; and {count - _LISTED:,} more {what}" if count > _LISTED else "")
 
 
 def _spans(numbers: Sequence[int]) -> List[str]:
@@ -179,18 +184,19 @@ def _sheet_notes(sheet: Sheet) -> List[str]:
     if sheet.images:
         notes.append(f"{len(sheet.images)} picture{'s' if len(sheet.images) > 1 else ''} (not included): " + _listed(
             [f"at {image.from_cell or 'no cell'} ({image.mime_type}, {image.size:,} bytes"
-             + (f", {_quoted(image.description, 80)}" if image.description else "") + ")" for image in sheet.images],
-            "pictures"))
+             + (f", {_quoted(image.description, 80)}" if image.description else "") + ")"
+             for image in sheet.images[:_LISTED]], "pictures", len(sheet.images)))
     for chart in sheet.charts[:_LISTED]:
         notes.append(_chart_note(chart))
     if len(sheet.charts) > _LISTED:
         notes.append(f"and {len(sheet.charts) - _LISTED} more charts")
     if sheet.comments:
-        notes.append("comments: " + _listed([f"{_where(sheet, cell)}: {_quoted(text, 200)}"
-                                             for cell, text in sheet.comments.items()], "comments"))
+        notes.append("comments: " + _listed([f"{_where(sheet, cell)}: {_quoted(text, 200)}" for cell, text
+                                             in islice(sheet.comments.items(), _LISTED)], "comments",
+                                            len(sheet.comments)))
     if sheet.links:
-        notes.append("links: " + _listed([f"{_where(sheet, cell)} -> {_one_line(target, 200)}"
-                                          for cell, target in sheet.links.items()], "links"))
+        notes.append("links: " + _listed([f"{_where(sheet, cell)} -> {_one_line(target, 200)}" for cell, target
+                                          in islice(sheet.links.items(), _LISTED)], "links", len(sheet.links)))
     return notes
 
 

@@ -175,7 +175,10 @@ class CellReader:
         """The kind of the cell, BLANK (0) when it holds nothing."""
         if text:
             if ctype == "s":
-                kind = self.strings.kinds[int(text)]
+                index = int(text)
+                if index < 0:
+                    raise IndexError("shared string index out of range")
+                kind = self.strings.kinds[index]
             elif (ctype is None or ctype == "n") and style not in self._temporal and text.isdecimal():
                 kind = YEAR if len(text) == 4 and "1900" <= text <= "2100" else INTEGER
             elif ctype == "str" or ctype == "inlineStr":

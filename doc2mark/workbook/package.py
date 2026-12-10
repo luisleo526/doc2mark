@@ -45,15 +45,21 @@ class Clock:
 
     def __init__(self, limits: WorkbookLimits):
         self._allowed = limits.max_seconds
+        self.restart()
+
+    def restart(self) -> None:
+        """Start counting again from zero: a new pass over a sheet."""
         self._used = 0.0
         self._since: Optional[float] = time.monotonic()
 
     def pause(self) -> None:
-        self._used += time.monotonic() - self._since
-        self._since = None
+        if self._since is not None:
+            self._used += time.monotonic() - self._since
+            self._since = None
 
     def resume(self) -> None:
-        self._since = time.monotonic()
+        if self._since is None:
+            self._since = time.monotonic()
 
     @property
     def left(self) -> Optional[float]:
