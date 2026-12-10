@@ -39,6 +39,16 @@ from doc2mark.ocr.cache import (
 )
 from doc2mark.core.table import TableStyle
 from doc2mark.core.chunker import Chunk, ChunkingConfig, chunk_content
+from doc2mark.workbook import (
+    WORKBOOK_SCHEMA_VERSION,
+    InvalidWorkbookError,
+    Workbook,
+    WorkbookError,
+    WorkbookLimitError,
+    WorkbookLimits,
+    read_workbook,
+    render_for_model,
+)
 
 __all__ = [
     # Main class
@@ -84,6 +94,16 @@ __all__ = [
     'Chunk',
     'ChunkingConfig',
     'chunk_content',
+
+    # Spreadsheets as typed tables (doc2mark.workbook)
+    'read_workbook',
+    'render_for_model',
+    'Workbook',
+    'WorkbookLimits',
+    'WorkbookError',
+    'WorkbookLimitError',
+    'InvalidWorkbookError',
+    'WORKBOOK_SCHEMA_VERSION',
 
     # Convenience functions
     'load',
