@@ -6,12 +6,10 @@ import csv
 import datetime
 import io
 from itertools import islice
-from typing import Dict, List, Optional, Sequence, Tuple, Union
-
-from openpyxl.utils import get_column_letter
+from typing import List, Optional, Sequence, Union
 
 from doc2mark.workbook.model import CellError, CellValue, Sheet, SheetChart, Table, Workbook
-from doc2mark.workbook.package import cell_position, range_position
+from doc2mark.workbook.package import range_position
 
 _LISTED = 20  # items per note line
 _POINTS = 24  # chart values per series

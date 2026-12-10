@@ -18,8 +18,8 @@ BLANK, TEXT, TOTAL, INTEGER, YEAR, FLOAT, BOOLEAN, DATE, DATETIME, TIME, DURATIO
 # TOTAL is a text such as "Total" or "合計"; YEAR an integer from 1900 to 2100 (it may be a column header);
 # UNCACHED a formula without a stored value.
 
-_TOTAL_WORDS = frozenset("""total totals subtotal sub-total grandtotal sum 合計 合计 總計 总计 小計 小计 總和 总和 共計 共计
-總額 总额""".split())
+_TOTAL_WORDS = frozenset("""total totals subtotal sub-total grandtotal sum
+合計 合计 總計 总计 小計 小计 總和 总和 共計 共计 總額 总额""".split())
 _SPACES = re.compile(r"\s+")
 
 
@@ -96,6 +96,19 @@ def temporal_kind(number_format: Optional[str]) -> int:
     return DATE if day else TIME if clock else BLANK
 
 
+# Built-in formats that depend on the language of the Excel that wrote the file (ECMA-376 18.8.30: Chinese,
+# Japanese and Korean dates and times); the file does not spell them out. The Traditional Chinese ones stand for
+# them all: what matters here is which are dates and which are times.
+_EAST_ASIAN_FORMATS = {
+    27: "[$-404]e/m/d", 28: '[$-404]e"年"m"月"d"日"', 29: '[$-404]e"年"m"月"d"日"', 30: "m/d/yy",
+    31: 'yyyy"年"m"月"d"日"', 32: 'hh"時"mm"分"', 33: 'hh"時"mm"分"ss"秒"', 34: '上午/下午hh"時"mm"分"',
+    35: '上午/下午hh"時"mm"分"ss"秒"', 36: "[$-404]e/m/d", 50: "[$-404]e/m/d", 51: '[$-404]e"年"m"月"d"日"',
+    52: '上午/下午hh"時"mm"分"', 53: '上午/下午hh"時"mm"分"ss"秒"', 54: '[$-404]e"年"m"月"d"日"',
+    55: '上午/下午hh"時"mm"分"', 56: '上午/下午hh"時"mm"分"ss"秒"', 57: "[$-404]e/m/d", 58: '[$-404]e"年"m"月"d"日"',
+}
+_MAX_STYLES = 100_000  # Excel allows 64,000 cell formats
+
+
 class Styles:
     """The number formats of a workbook's cell styles."""
 
@@ -111,12 +124,17 @@ class Styles:
             nonlocal count
             path.append(tag)
             if tag == "numFmt" and "dxf" not in path:
+                if len(custom) >= _MAX_STYLES:
+                    raise InvalidWorkbookError(f"{part}: more than {_MAX_STYLES:,} number formats")
                 custom[attributes.get("numFmtId", "")] = attributes.get("formatCode", "")
             elif tag == "xf" and path[-2:-1] == ["cellXfs"]:
+                if count >= _MAX_STYLES:
+                    raise InvalidWorkbookError(f"{part}: more than {_MAX_STYLES:,} cell styles")
                 number = attributes.get("numFmtId", "0")
                 code = custom.get(number)
-                if code is None:
-                    code = BUILTIN_FORMATS.get(int(number), "General") if number.isdecimal() else "General"
+                if code is None and number.isdecimal() and len(number) < 6:
+                    code = BUILTIN_FORMATS.get(int(number)) or _EAST_ASIAN_FORMATS.get(int(number))
+                code = code or "General"
                 self.formats[str(count)] = code
                 kind = temporal_kind(code)
                 if kind:

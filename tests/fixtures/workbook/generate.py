@@ -91,7 +91,8 @@ def fixture_a(out: Path) -> dict:
         "features": ["merged header across columns (B1:D1, E1:G1)", "two-row header (row 1 quarter, row 2 month)",
                      "vertically merged header cell A1:A2"],
         "sheets": {"Sales": {"header": header, "rows": [[r] + v for r, v in A_REGIONS]}},
-        "question": "In the attached file, what is the South region's May value (Q2 2026)? Answer with the number only.",
+        "question": "In the attached file, what is the South region's May value (Q2 2026)? "
+                    "Answer with the number only.",
         "answer": "166",
     }
 
@@ -382,7 +383,7 @@ def fixture_h(out: Path) -> dict:
     }
 
 
-# ── (i) a Chinese business sheet (訂單/客戶 with merged 區域 rows); every name and number is invented ──────────────────
+# ── (i) a Chinese business sheet (訂單/客戶 with merged 區域 rows); every name and number is invented ──────────
 I_ORDERS = [
     ("北區", [("SO-2611-001", dt.date(2026, 11, 2), "C00123", "測試公司甲", "工業螺絲 M6", 500, 3.2),
              ("SO-2611-004", dt.date(2026, 11, 9), "C00456", "測試公司乙", "電源模組 12V", 40, 890),

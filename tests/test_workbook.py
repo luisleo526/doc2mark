@@ -320,6 +320,66 @@ def test_a_deadline_interrupts_reading(tmp_path):
     assert error.value.limit == "max_seconds"
 
 
+def test_a_stream_that_cannot_seek(tmp_path):
+    wb = OpenpyxlWorkbook()
+    wb.active.append(["A", "B"])
+    wb.active.append(["x", 1])
+    data = io.BytesIO()
+    wb.save(data)
+
+    class Pipe:  # read() only, like a network response
+        def __init__(self, payload):
+            self._data = io.BytesIO(payload)
+
+        def read(self, size=-1):
+            return self._data.read(size)
+
+    with read_workbook(Pipe(data.getvalue()), filename="pipe.xlsx") as book:
+        assert rows_of(only_table(book)) == [("x", 1)]
+
+
+def test_many_repeated_header_names_stay_unique_and_fast(tmp_path):
+    wb = OpenpyxlWorkbook()
+    wb.active.append(["x"] * 3000)
+    wb.active.append(list(range(3000)))
+    with read_workbook(save(wb, tmp_path)) as book:
+        names = [column.name for column in only_table(book).columns]
+    assert names[:3] == ["x", "x_2", "x_3"] and len(set(names)) == 3000
+
+
+def test_east_asian_built_in_date_format(tmp_path):
+    import re
+    import zipfile
+
+    wb = OpenpyxlWorkbook()
+    wb.active.append(["Day"])
+    wb.active.append([datetime.date(2026, 12, 1)])
+    wb.active["A2"].number_format = 'yyyy"年"m"月"d"日"'
+    path = save(wb, tmp_path)
+    patched = tmp_path / "builtin.xlsx"
+    with zipfile.ZipFile(path) as source, zipfile.ZipFile(patched, "w") as target:
+        for item in source.infolist():
+            data = source.read(item.filename)
+            if item.filename == "xl/styles.xml":  # the format as a zh-TW Excel stores it: built-in number 31 only
+                data = re.sub(rb"<numFmts.*?</numFmts>", b"", data).replace(b'numFmtId="164"', b'numFmtId="31"')
+            target.writestr(item, data)
+    with read_workbook(patched) as book:
+        table = only_table(book)
+        assert rows_of(table) == [(datetime.date(2026, 12, 1),)]
+        assert table.columns[0].type == "date"
+
+
+def test_a_big5_csv_is_decoded(tmp_path):
+    lines = ["品名,數量"] + [f"螺絲{number},{number}" for number in range(6000)]
+    path = tmp_path / "big5.csv"
+    path.write_bytes("\n".join(lines).encode("cp950"))
+    with read_workbook(path) as book:
+        table = only_table(book)
+        rows = rows_of(table)
+    assert [column.name for column in table.columns] == ["品名", "數量"]
+    assert rows[0] == ("螺絲0", 0) and rows[-1] == ("螺絲5999", 5999)
+
+
 def test_damaged_files_raise_invalid_workbook_error(tmp_path):
     path = tmp_path / "noise.xlsx"
     path.write_bytes(b"PK\x03\x04" + b"\0" * 100)

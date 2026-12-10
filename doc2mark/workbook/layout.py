@@ -61,6 +61,7 @@ class Grid:
         self._ids: Dict[bytes, int] = {}
         self.merges: List[Merge] = []  # ranges whose first cell has content, top to bottom; they do not overlap
         self._merge_rows: List[int] = []
+        self._decoded: Dict[int, array] = {}  # recently decoded patterns
 
     def __len__(self) -> int:
         return len(self.rows)
@@ -75,9 +76,20 @@ class Grid:
         self._shapes.append(shape)
 
     def codes(self, shape: int) -> array:
-        codes = array("I")
-        codes.frombytes(self._patterns[shape])
+        """The pattern's ``column << 4 | kind`` codes, left to right (do not change the array)."""
+        codes = self._decoded.get(shape)
+        if codes is None:
+            if len(self._decoded) >= 256:
+                self._decoded.clear()
+            codes = self._decoded[shape] = array("I")
+            codes.frombytes(self._patterns[shape])
         return codes
+
+    def kind_at(self, index: int, column: int) -> int:
+        """The kind of the cell of row ``index`` in ``column``; BLANK (0) when it has none."""
+        codes = self.codes(self._shapes[index])
+        at = bisect.bisect_left(codes, column << 4)
+        return codes[at] & 15 if at < len(codes) and codes[at] >> 4 == column else 0
 
     def shape(self, index: int) -> int:
         return self._shapes[index]
@@ -113,7 +125,7 @@ class Grid:
             if merge[:2] == merge[2:]:
                 continue
             index = self.index_of(merge.first_row)
-            if index < 0 or not self.cells(index, merge.first_column, merge.first_column):
+            if index < 0 or not self.kind_at(index, merge.first_column):
                 continue
             while ending and ending[0][0] < merge.first_row:
                 column = heapq.heappop(ending)[1]
@@ -150,7 +162,8 @@ class TablePlan:
     sample_rows: List[int] = field(default_factory=list)  # the first data rows
     types: List[str] = field(default_factory=list)  # per column
     header_merges: List[Merge] = field(default_factory=list)
-    fills: List[Tuple[Merge, List[int]]] = field(default_factory=list)  # a range and the columns it fills
+    fills: List[Tuple[Merge, int]] = field(default_factory=list)  # a range, and the family of its value
+    families: Dict[int, int] = field(default_factory=dict)  # column -> the family most of its values have
     summary_rows: Set[int] = field(default_factory=set)
     uncached: int = 0
 
@@ -466,12 +479,17 @@ class _Finder:
                   if merge.last_row >= plan.header_rows[-1]}
         paired |= {shape for shape, count in shapes.items() if count > 2 and 2 * count > row_count}
         found = set()
+        rows: Dict[int, Cells] = {}
         for count, merge in enumerate(wide):
             if count % 256 == 0:
                 self.check()
             if (merge.first_column, merge.last_column) in paired:
                 continue
-            cells = grid.cells(grid.index_of(merge.first_row), plan.low, plan.high)
+            if merge.first_row not in rows:
+                if len(rows) >= 64:
+                    rows.clear()
+                rows[merge.first_row] = grid.cells(grid.index_of(merge.first_row), plan.low, plan.high)
+            cells = rows[merge.first_row]
             label = next(kind for column, kind in cells if column == merge.first_column)
             others = [(column, kind) for column, kind in cells
                       if not merge.first_column <= column <= merge.last_column]
@@ -495,22 +513,30 @@ class _Finder:
             if FAMILY[kind]:
                 families.setdefault(column, Counter())[FAMILY[kind]] += count
                 kinds.setdefault(column, set()).add(kind)
-        main = {column: counter.most_common(1)[0][0] for column, counter in families.items()}
+        main = plan.families = {column: counter.most_common(1)[0][0] for column, counter in families.items()}
+        # A merged value counts towards the type of the columns it fills. Ranges are a few numbers: count the
+        # columns each kind of value covers with a running sum instead of listing them range by range.
+        width = plan.high - plan.low + 1
+        starts: Dict[int, List[int]] = {}
         for count, merge in enumerate(merges):
             if count % 256 == 0:
                 self.check()
-            index = self.grid.index_of(merge.first_row)
-            kind = self.grid.cells(index, merge.first_column, merge.first_column)[0][1]
+            kind = self.grid.kind_at(self.grid.index_of(merge.first_row), merge.first_column)
             if kind == k.UNCACHED:
                 continue
-            family, columns = FAMILY[kind], []
-            for column in range(merge.first_column, min(merge.last_column, plan.high) + 1):
-                if not family or main.get(column, family) == family:
-                    columns.append(column)
-                    if family and merge.first_row not in plan.summary_rows:
-                        kinds.setdefault(column, set()).add(kind)
-            if columns:
-                plan.fills.append((merge, columns))
+            plan.fills.append((merge, FAMILY[kind]))
+            if FAMILY[kind] and merge.first_row not in plan.summary_rows:
+                marks = starts.setdefault(kind, [0] * (width + 1))
+                marks[merge.first_column - plan.low] += 1
+                marks[min(merge.last_column, plan.high) - plan.low + 1] -= 1
+        for kind, marks in starts.items():
+            self.check()
+            covered, family = 0, FAMILY[kind]
+            for offset in range(width):
+                covered += marks[offset]
+                column = plan.low + offset
+                if covered and main.get(column, family) == family:
+                    kinds.setdefault(column, set()).add(kind)
         plan.types = [_type_of(kinds.get(column, set())) for column in range(plan.low, plan.high + 1)]
 
 

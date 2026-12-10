@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import zipfile
+import zlib
 from typing import Callable, Dict, List, Optional, Tuple
 
 from openpyxl.utils import get_column_letter
 
 from doc2mark.utils.image_utils import FORMAT_TO_MIME, detect_image_format
 from doc2mark.workbook.cells import to_number
-from doc2mark.workbook.model import ChartSeries, SheetChart, SheetImage, WorkbookError
+from doc2mark.workbook.model import ChartSeries, SheetChart, SheetImage, WorkbookError, WorkbookLimitError
 from doc2mark.workbook.package import MAX_COLUMN, MAX_ROW, Package
 
 _ANCHORS = ("twoCellAnchor", "oneCellAnchor", "absoluteAnchor")
@@ -98,8 +100,16 @@ def in_cell_pictures(package: Package) -> Dict[str, str]:
     future: List[int] = []  # rich value of each XLRICHVALUE future-metadata block
     cells: List[Tuple[int, int]] = []  # (type, future block) of each value-metadata block
     where = {"future": False, "values": False}
+    limit = package.limits.max_annotations
+    entries = [0]
+
+    def count() -> None:
+        entries[0] += 1
+        if entries[0] > 4 * limit:
+            raise WorkbookLimitError("max_annotations", limit, "pictures placed in cells")
 
     def on_metadata(tag, attributes):
+        count()
         if tag == "metadataType":
             types.append(attributes.get("name", ""))
         elif tag == "futureMetadata":
@@ -119,12 +129,20 @@ def in_cell_pictures(package: Package) -> Dict[str, str]:
 
     package.walk(metadata, on_metadata, off_metadata)
     keys: List[List[str]] = []
-    package.walk(structures, lambda tag, attributes: keys.append([]) if tag == "s" else
-                 keys[-1].append(attributes.get("n", "")) if tag == "k" and keys else None)
+
+    def on_structure(tag, attributes):
+        count()
+        if tag == "s":
+            keys.append([])
+        elif tag == "k" and keys:
+            keys[-1].append(attributes.get("n", ""))
+
+    package.walk(structures, on_structure)
     images: List[Optional[int]] = []  # relationship index of each rich value
     found: List[Optional[str]] = []
 
     def on_value(tag, attributes):
+        count()
         if tag == "rv":
             images.append(None)
             found.clear()
@@ -143,7 +161,13 @@ def in_cell_pictures(package: Package) -> Dict[str, str]:
 
     package.walk(values, on_value, off_value)
     ids: List[str] = []
-    package.walk(rels, lambda tag, attributes: ids.append(attributes.get("r:id", "")) if tag == "rel" else None)
+
+    def on_rel(tag, attributes):
+        count()
+        if tag == "rel":
+            ids.append(attributes.get("r:id", ""))
+
+    package.walk(rels, on_rel)
     targets = package.relationships(rels)
     pictures: Dict[str, str] = {}
     for index, (kind, block) in enumerate(cells, start=1):
@@ -171,7 +195,8 @@ def _image(package: Package, part: str, sheet: str, first: Optional[str], last: 
     try:
         with package.open(part) as stream:
             mime_type = image_mime_type(stream.read(_HEAD))
-    except (WorkbookError, OSError, ValueError, EOFError):  # a damaged picture does not make the data unreadable
+    except (WorkbookError, OSError, ValueError, EOFError, LookupError, zipfile.BadZipFile, zlib.error,
+            NotImplementedError, RuntimeError):  # a damaged picture does not make the data unreadable
         mime_type = "application/octet-stream"
     return SheetImage(sheet, first, last, mime_type, package.size(part), description, lambda: read_media(part))
 

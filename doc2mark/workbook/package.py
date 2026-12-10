@@ -6,6 +6,7 @@ a part with a DTD (and so with entities) is refused, and no part is ever held in
 
 from __future__ import annotations
 
+import csv
 import posixpath
 import re
 import struct
@@ -36,7 +37,7 @@ def typed_errors(what: str):
     except WorkbookError:
         raise
     except (zipfile.BadZipFile, zlib.error, expat.ExpatError, struct.error, EOFError, NotImplementedError,
-            LookupError, ValueError, ArithmeticError) as exc:
+            LookupError, ValueError, ArithmeticError, csv.Error) as exc:
         raise InvalidWorkbookError(f"{what}: {exc or type(exc).__name__}") from exc
 
 
@@ -339,6 +340,7 @@ class SharedStrings:
         self._written = 0
         self._lock = threading.Lock()
         self._recent: Dict[int, str] = {}
+        self._recent_size = 0  # characters in _recent
 
     def __len__(self) -> int:
         return len(self.kinds)
@@ -379,9 +381,11 @@ class SharedStrings:
                     self._file.seek(start)
                     packed = self._file.read(stop - start)
             text = packed.decode("utf-8")
-            if len(self._recent) >= 50_000:
+            if len(self._recent) >= 50_000 or self._recent_size > 16 << 20:
                 self._recent.clear()
+                self._recent_size = 0
             self._recent[index] = text
+            self._recent_size += len(text)
         return text
 
     def close(self) -> None:

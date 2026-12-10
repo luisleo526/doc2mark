@@ -27,7 +27,7 @@ from doc2mark.workbook.model import (
     InvalidWorkbookError,
     Row,
     Sheet,
-    SheetChart,
+    SheetImage,
     Table,
     TitleRow,
     UncachedFormula,
@@ -140,7 +140,8 @@ def _open(source: Source, filename: Optional[str], limits: WorkbookLimits, close
 
 
 def _spooled(stream, limits: WorkbookLimits):
-    copy = tempfile.SpooledTemporaryFile(max_size=8 << 20, prefix="doc2mark-workbook-")
+    """A seekable copy of a stream that is not: in memory up to 8 MiB, else in a temporary file."""
+    copy = io.BytesIO()
     size = 0
     while True:
         chunk = stream.read(1 << 20)
@@ -150,6 +151,10 @@ def _spooled(stream, limits: WorkbookLimits):
         if size > limits.max_total_bytes:
             copy.close()
             raise WorkbookLimitError("max_total_bytes", limits.max_total_bytes)
+        if isinstance(copy, io.BytesIO) and size > 8 << 20:
+            spilled = tempfile.TemporaryFile(prefix="doc2mark-workbook-")
+            spilled.write(copy.getvalue())
+            copy = spilled
         copy.write(chunk)
     copy.seek(0)
     return copy
@@ -201,8 +206,9 @@ def _from_xls(stream, clock: Clock, closers: list):
         shutil.copyfileobj(stream, copy, 1 << 20)
     left = clock.left
     clock.check()
+    timeout = 60 if left is None else max(1, min(60, int(left)))
     try:
-        converted = convert_office_to(source, "xlsx", work.name, timeout=60 if left is None else max(1, min(60, int(left))))
+        converted = convert_office_to(source, "xlsx", work.name, timeout=timeout)
     except ConversionError:
         clock.check()
         raise
@@ -315,8 +321,7 @@ class _TableRows:
         low, high = plan.low, plan.high
         width = high - low + 1
         positions = {name: position for position, name in enumerate(names)}
-        summary = plan.summary_rows
-        fills = plan.fills
+        summary, fills, families = plan.summary_rows, plan.fills, plan.families
         pointer, active = 0, []
         cursor = self.source.take(plan.first_row)
         clock = cursor.clock
@@ -337,12 +342,15 @@ class _TableRows:
                 filled: Dict[str, str] = {}
                 if pointer < len(fills) or active:
                     while pointer < len(fills) and fills[pointer][0].first_row <= number:
-                        merge, targets = fills[pointer]
+                        merge, family = fills[pointer]
                         pointer += 1
                         value = row[merge.first_column - low] if merge.first_row == number else None
-                        if value is not None:
+                        if value is not None:  # the columns it fills: those that hold its kind of value
                             reference = f"{get_column_letter(merge.first_column)}{merge.first_row}"
-                            active.append((merge, value, reference, [column - low for column in targets]))
+                            offsets = [column - low for column in range(merge.first_column,
+                                                                        min(merge.last_column, high) + 1)
+                                       if not family or families.get(column, family) == family]
+                            active.append((merge, value, reference, offsets))
                     if active and any(item[0].last_row < number for item in active):
                         active = [item for item in active if item[0].last_row >= number]
                     for merge, value, reference, offsets in active:
@@ -459,6 +467,7 @@ def _names(plan: TablePlan, found) -> List[str]:
                     covering[(row, column)] = (merge.first_row, merge.first_column)
     names: List[str] = []
     used: Set[str] = set()
+    following: Dict[str, int] = {}  # the next suffix to try for a repeated name
     for column in range(plan.low, plan.high + 1):
         parts: List[str] = []
         previous = None
@@ -471,9 +480,10 @@ def _names(plan: TablePlan, found) -> List[str]:
             if text and (not parts or parts[-1] != text):
                 parts.append(text)
         base = "/".join(parts) or f"column_{get_column_letter(column)}"
-        name, suffix = base, 2
+        name, suffix = base, following.get(base.casefold(), 2)
         while name.casefold() in used:
             name, suffix = f"{base}_{suffix}", suffix + 1
+        following[base.casefold()] = suffix
         used.add(name.casefold())
         names.append(name)
     return names
@@ -560,7 +570,8 @@ class _XlsxBook:
             if tag == "sheet":
                 if len(entries) >= limits.max_sheets:
                     raise WorkbookLimitError("max_sheets", limits.max_sheets)
-                entries.append((attributes.get("name", ""), attributes.get("state") or "visible", attributes.get("r:id")))
+                entries.append((attributes.get("name", ""), attributes.get("state") or "visible",
+                                attributes.get("r:id")))
             elif tag == "workbookPr" and attributes.get("date1904") in ("1", "true"):
                 date1904.append(True)
 
@@ -628,9 +639,13 @@ class _XlsxBook:
         links, sheet_links = self._links(xml.links, rels)
         comments, sheet_comments = self._comments(rels)
         images, charts = self._drawing(rels, xml.drawing, name, part)
+        looked: Dict[str, SheetImage] = {}
         for row, column, picture in placed:  # pictures placed in a cell: anchored to it
+            clock.check()
             reference = f"{get_column_letter(column)}{row}"
-            images.append(image_from_part(self.package, picture, name, reference, reference, None, self._read_media))
+            if picture not in looked:
+                looked[picture] = image_from_part(self.package, picture, name, None, None, None, self._read_media)
+            images.append(replace(looked[picture], from_cell=reference, to_cell=reference))
         source = _XlsxSheet(self, part)
         self._sources.append(source)
         tables, headers = _make_tables(name, grid, source, clock, budget, self.state, samples, links, comments,
@@ -701,17 +716,20 @@ class _XlsxBook:
             if rel.kind == "comments":
                 path: List[str] = []
                 texts: List[str] = []
-                current = [""]
+                current = ["", 0]  # the comment's cell, and the characters of its text so far
 
                 def start(tag, attributes):
                     path.append(tag)
                     if tag == "comment":
-                        current[0] = attributes.get("ref", "")
+                        current[:] = [attributes.get("ref", ""), 0]
                         texts.clear()
 
                 def end(tag, text):
                     path.pop()
                     if tag == "t" and "rPh" not in path:
+                        current[1] += len(text)
+                        if current[1] > limit:
+                            raise WorkbookLimitError("max_value_bytes", limit, f"comment on {current[0]}")
                         texts.append(text)
                     elif tag == "comment":
                         self._note(notes, current[0], "".join(texts), limit)
@@ -719,13 +737,19 @@ class _XlsxBook:
                 self.package.walk(rel.target, start, end)
             elif rel.kind.lower() == "threadedcomment" or rel.kind.lower() == "threadedcomments":
                 where = [""]
+                sizes: Dict[str, int] = {}
 
                 def start_thread(tag, attributes):
                     if tag == "threadedComment":
                         where[0] = attributes.get("ref", "")
+                        if where[0] not in threads:
+                            self.budget.add("annotations", 1, "max_annotations")
 
                 def end_thread(tag, text):
                     if tag == "text" and where[0]:
+                        sizes[where[0]] = sizes.get(where[0], 0) + len(text)
+                        if sizes[where[0]] > limit:
+                            raise WorkbookLimitError("max_value_bytes", limit, f"comment on {where[0]}")
                         threads.setdefault(where[0], []).append(text)
 
                 self.package.walk(rel.target, start_thread, end_thread)
@@ -741,6 +765,7 @@ class _XlsxBook:
     def _note(self, notes: Dict[str, str], reference: str, text: str, limit: int) -> None:
         if reference not in notes:
             self.budget.add("annotations", 1, "max_annotations")
+        self.clock.check()
         if len(text.encode("utf-8", "replace")) > limit:
             raise WorkbookLimitError("max_value_bytes", limit, f"comment on {reference}")
         notes[reference] = text.replace("\r\n", "\n").replace("\r", "\n")

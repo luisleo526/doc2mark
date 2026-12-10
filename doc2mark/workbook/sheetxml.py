@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Iterator, List, Optional, Tuple
 
 from doc2mark.workbook.model import InvalidWorkbookError, WorkbookLimitError, WorkbookLimits
-from doc2mark.workbook.package import MAX_ROW, Clock, ColumnNumbers, LocalNames, XmlStream
+from doc2mark.workbook.package import MAX_COLUMN, MAX_ROW, Clock, ColumnNumbers, LocalNames, XmlStream
 
 #: column, type, style, value text, formula text
 RawCell = Tuple[int, Optional[str], Optional[str], Optional[str], Optional[str]]
@@ -35,7 +35,7 @@ class SheetXml:
         # The handlers run for every cell of the sheet: plain local variables, no attribute lookups.
         feed = XmlStream(self._stream, self._where, self._clock)
         where, limits = self._where, self._limits
-        value_limit = limits.max_value_bytes
+        value_limit, max_cells = limits.max_value_bytes, min(limits.max_columns, MAX_COLUMN)
         long_text = value_limit // 4  # characters; a shorter text is within the limit whatever it holds
         names, columns = LocalNames(), ColumnNumbers()
         ready: list = []
@@ -58,9 +58,13 @@ class SheetXml:
             if tag == "c":
                 if cells is None:
                     return
+                if in_cell:
+                    raise InvalidWorkbookError(f"{where}: a cell inside a cell in row {row_text}")
                 reference = attributes.get("r")
                 if reference is None:
                     column = last_column + 1
+                    if column > MAX_COLUMN:
+                        raise InvalidWorkbookError(f"{where}: row {row_text} has cells past column XFD")
                 elif reference.endswith(row_text):
                     column = columns[reference[:-row_digits]]
                 else:
@@ -127,6 +131,8 @@ class SheetXml:
                 if in_cell:
                     in_cell = False
                     if text is not None or formula is not None:
+                        if len(cells) >= max_cells:
+                            raise WorkbookLimitError("max_columns", limits.max_columns, f"row {row_text}")
                         cells.append((column, ctype, style, text, formula))
             elif tag == "v" or tag == "f" or tag == "t":
                 sink = 0

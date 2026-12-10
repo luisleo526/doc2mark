@@ -118,7 +118,7 @@ class Delimited:
             raise WorkbookLimitError("max_total_bytes", limits.max_total_bytes, f"{size:,} bytes")
         self._start, self.encoding = self._find_encoding(clock)
         with self._text() as text:
-            sample = text.read(_SAMPLE)
+            sample = text.read(_SAMPLE).replace("\0", "")
         self._skip = 0
         first = sample.split("\n", 1)[0].strip()
         if not tab and re.fullmatch(r"sep=.", first):  # a line Excel writes to name the delimiter
@@ -137,6 +137,11 @@ class Delimited:
                            (codecs.BOM_UTF16_LE, "utf-16"), (codecs.BOM_UTF16_BE, "utf-16")):
             if head.startswith(mark):
                 return (len(mark) if name == "utf-8" else 0), name
+        with self._lock:
+            stream.seek(0)
+            start = stream.read(4096)
+        if start.count(0) * 4 > len(start):  # UTF-16 without a byte order mark: every other byte is zero
+            return 0, "utf-16-le" if start[1::2].count(0) > start[0::2].count(0) else "utf-16-be"
         decoder = codecs.getincrementaldecoder("utf-8")()
         view = _View(stream, self._lock, 0)
         sample = b""
@@ -148,7 +153,10 @@ class Delimited:
             try:
                 decoder.decode(chunk, final=not chunk)
             except UnicodeDecodeError as error:
-                return 0, self._guess(chunk[max(0, error.start - _SAMPLE // 2):error.start + _SAMPLE // 2] or sample)
+                window = chunk[max(0, error.start - _SAMPLE // 2):error.start + _SAMPLE // 2]
+                if error.start > _SAMPLE // 2 and b"\n" in window:  # start at a line, not inside a character
+                    window = window[window.index(b"\n") + 1:]
+                return 0, self._guess(window or sample)
             if not chunk:
                 return 0, "utf-8"
 
@@ -160,8 +168,8 @@ class Delimited:
         for name in (_ENCODINGS.get(found, found), "cp950", "gb18030", "cp932", "cp1252"):
             if not name:
                 continue
-            try:
-                sample.decode(name)
+            try:  # not final: the sample may end inside a character
+                codecs.getincrementaldecoder(name)().decode(sample, final=False)
                 return name
             except (UnicodeDecodeError, LookupError):
                 continue
@@ -230,5 +238,5 @@ class Delimited:
             count += 1
             if count % 1024 == 0:
                 clock.check()
-            yield line
+            yield line.replace("\0", "") if "\0" in line else line  # Python 3.10's csv refuses NUL
 

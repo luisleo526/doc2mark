@@ -204,7 +204,8 @@ HOSTILE = [
         f'"file:///etc/passwd">]><workbook xmlns="{MAIN}" xmlns:r="{REL}"><sheets><sheet name="&e;" sheetId="1" '
         'r:id="rId1"/></sheets></workbook>'), "InvalidWorkbookError"),
     Hostile("merge_over_the_whole_sheet", lambda d: package(
-        d / "merge.xlsx", worksheet(SMALL, after='<mergeCells count="1"><mergeCell ref="A1:XFD1048576"/></mergeCells>')),
+        d / "merge.xlsx",
+        worksheet(SMALL, after='<mergeCells count="1"><mergeCell ref="A1:XFD1048576"/></mergeCells>')),
         check=_check_whole_sheet_merge),
     Hostile("lying_dimension", lambda d: package(
         d / "dimension.xlsx", worksheet(SMALL, before='<dimension ref="A1:XFD1048576"/>')), check=_check_small),
@@ -260,7 +261,45 @@ HOSTILE = [
     Hostile("csv_endless_line", lambda d: _write(d / "line.csv", b"a," * (3 << 20)), "InvalidWorkbookError"),
     Hostile("csv_too_wide", lambda d: _write(d / "wide.csv", (",".join(["x"] * 20_000) + "\n").encode()),
             "WorkbookLimitError", "max_columns"),
+    Hostile("one_row_of_millions_of_cells", lambda d: package(
+        d / "row.xlsx", f'<worksheet xmlns="{MAIN}"><sheetData><row r="1">' + '<c r="A1"><v>1</v></c>' * 2_000_000
+        + "</row></sheetData></worksheet>"), "WorkbookLimitError", "max_columns"),
+    Hostile("cells_past_column_xfd", lambda d: package(
+        d / "past.xlsx", f'<worksheet xmlns="{MAIN}"><sheetData><row r="1">' + "<c/>" * 18_300
+        + '<c t="inlineStr"><is><t>x</t></is></c></row></sheetData></worksheet>'), "InvalidWorkbookError"),
+    Hostile("a_merge_across_every_column_on_every_row", lambda d: package(
+        d / "wide_merges.xlsx", worksheet([(1, [("A1", "first"), ("XFD1", "last")])]
+                                          + [(row, [(f"A{row}", "x")]) for row in range(2, 30_002)],
+                                          after="<mergeCells>" + "".join(f'<mergeCell ref="A{row}:XFD{row}"/>'
+                                                                         for row in range(2, 30_002))
+                                          + "</mergeCells>")), "WorkbookLimitError", "max_cells"),
+    Hostile("style_flood", lambda d: _with_part(
+        d / "styles.xlsx", "xl/styles.xml", f'<styleSheet xmlns="{MAIN}"><cellXfs>' + '<xf numFmtId="0"/>' * 150_000
+        + "</cellXfs></styleSheet>", "styles", "styles.xml"), "InvalidWorkbookError"),
+    Hostile("endless_comment", lambda d: _with_part(
+        d / "comment.xlsx", "xl/comments1.xml", f'<comments xmlns="{MAIN}"><commentList><comment ref="A1"><text>'
+        + "<r><t>ab</t></r>" * 300_000 + "</text></comment></commentList></comments>", "comments",
+        "../comments1.xml", sheet=worksheet(SMALL)), "WorkbookLimitError", "max_value_bytes"),
+    Hostile("tsv_in_utf16_without_a_byte_order_mark", lambda d: _write(
+        d / "utf16.tsv", "Item\tQty\nBolt\t3\nNut\t5\n".encode("utf-16-le")), check=_check_tsv),
+    Hostile("csv_with_nul_bytes", lambda d: _write(d / "nul.csv", b"Item,Qty\nBo\x00lt,3\nNut,5\n"),
+            check=_check_small),
 ]
+
+
+def _with_part(path: Path, part: str, xml: str, rel_type: str, target: str, sheet: str = "") -> Path:
+    """An .xlsx whose workbook (or, with ``sheet``, whose sheet) has one more related part."""
+    rel = f'<Relationship Id="rId9" Type="{REL}/{rel_type}" Target="{target}"/>'
+    if sheet:
+        return package(path, sheet, parts={part: xml}, sheet_rels=f'<Relationships xmlns="{PKG}">{rel}</Relationships>')
+    return package(path, worksheet(SMALL), parts={part: xml},
+                   workbook_rels=f'<Relationships xmlns="{PKG}"><Relationship Id="rId1" Type="{REL}/worksheet" '
+                                 f'Target="worksheets/sheet1.xml"/>{rel}</Relationships>')
+
+
+def _check_tsv(result: dict) -> None:
+    _check_small(result)
+    assert result["sheets"][0]["tables"][0]["columns"][1]["type"] == "integer", result
 
 
 def _letters(number: int) -> str:
