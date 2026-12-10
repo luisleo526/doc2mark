@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   value (with the source cell in `filled_from`), formulas saved without a result as `None` plus their formula
   text, hidden rows flagged, comments and hyperlinks per cell. Sheets also list their state (hidden and very
   hidden sheets are read and marked), hidden rows and columns, merges, pictures (anchor cells, MIME type from
-  the bytes, size; bytes on request) and charts (type, title, anchor, series ranges and stored values).
+  the bytes, size; bytes on request; pictures placed in a cell too) and charts (type, title, anchor, series
+  ranges and stored values).
   `.xlsx`, `.xlsm`, `.xls` (through LibreOffice), `.csv` and `.tsv`. Sheet XML is parsed as a stream (a
   50,000 x 20 workbook is read in full in about 4 s with a peak of about 60 MiB), and `WorkbookLimits`
   bounds rows, columns, cells, merges, annotations, value size, uncompressed size, picture bytes, sheets and

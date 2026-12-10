@@ -43,7 +43,9 @@ What you get
    called as often as needed while the workbook is open.
 ``Sheet.images``
    :class:`~doc2mark.workbook.SheetImage`: ``from_cell`` / ``to_cell`` (the anchor), ``mime_type`` from
-   the picture's own bytes, ``size``, ``description`` (alternative text); ``read()`` returns the bytes.
+   the picture's own bytes, ``size``, ``description`` (alternative text); ``read()`` returns the bytes. A
+   picture placed in a cell (Excel stores the cell as ``#VALUE!``) is listed with that cell as its anchor,
+   and the cell reads as blank.
 ``Sheet.charts``
    :class:`~doc2mark.workbook.SheetChart`: ``type``, ``title``, anchor, and ``series`` with their name,
    the ranges of their categories and values, and the values stored with the chart.
