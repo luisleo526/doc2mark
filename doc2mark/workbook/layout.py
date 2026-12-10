@@ -319,7 +319,14 @@ class _Finder:
                 groups[-1] = (groups[-1][0], max(groups[-1][1], right))
             else:
                 groups.append((left, right))
-        return groups
+        # Merged cells hold columns together, but a table ends at its last column with content of its own: a
+        # title merged across empty columns does not widen it
+        own = sorted(column for column in used if low <= column <= high)
+        trimmed = []
+        for left, right in groups:
+            inside = own[bisect.bisect_left(own, left):bisect.bisect_right(own, right)]
+            trimmed.append((inside[0], inside[-1]) if inside else (left, right))
+        return trimmed
 
     def _rows_with_content(self, rows: array, low: int, high: int) -> array:
         known: Dict[int, bool] = {}

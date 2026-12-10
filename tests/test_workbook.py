@@ -109,6 +109,20 @@ def test_rule2_titles_multi_row_header_offsets_and_names(tmp_path):
     assert [column.letter for column in table.columns] == ["C", "D", "E", "F", "G"]
 
 
+def test_rule2_a_title_merged_across_empty_columns_does_not_widen_the_table(tmp_path):
+    wb = OpenpyxlWorkbook()
+    ws = wb.active
+    ws["A1"], ws["A2"] = "Stock report", "Generated on 2026-12-01"
+    ws.merge_cells("A1:F1")
+    ws.merge_cells("A2:F2")
+    ws["A4"], ws["B4"] = "Item", "Qty"
+    ws["A5"], ws["B5"] = "Bolt", 3
+    with read_workbook(save(wb, tmp_path)) as book:
+        table = only_table(book)
+    assert [title.text for title in table.title_rows] == ["Stock report", "Generated on 2026-12-01"]
+    assert table.range == "A4:B5" and [column.name for column in table.columns] == ["Item", "Qty"]
+
+
 def test_rule2_a_title_above_the_header_without_a_gap(tmp_path):
     wb = OpenpyxlWorkbook()
     ws = wb.active

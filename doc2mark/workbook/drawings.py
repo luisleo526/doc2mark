@@ -80,6 +80,92 @@ def _corner(corners: Dict[str, Dict[str, str]], name: str) -> Optional[str]:
     return f"{get_column_letter(int(column) + 1)}{int(row) + 1}"
 
 
+def in_cell_pictures(package: Package) -> Dict[str, str]:
+    """``{value-metadata index: picture part}`` of the pictures placed in cells.
+
+    Excel stores such a cell as the error ``#VALUE!`` with a ``vm`` index, found through ``metadata.xml``
+    (valueMetadata -> XLRICHVALUE future metadata), ``rdrichvalue.xml`` (a rich value whose structure has
+    ``_rvRel:LocalImageIdentifier``), ``richValueRel.xml`` and its relationships.
+    """
+    def part(suffix: str) -> Optional[str]:
+        return package.find(suffix)
+
+    metadata, values, structures, rels = (part("/metadata.xml"), part("/rdrichvalue.xml"),
+                                          part("/rdrichvaluestructure.xml"), part("/richvaluerel.xml"))
+    if not (metadata and values and structures and rels):
+        return {}
+    types: List[str] = []
+    future: List[int] = []  # rich value of each XLRICHVALUE future-metadata block
+    cells: List[Tuple[int, int]] = []  # (type, future block) of each value-metadata block
+    where = {"future": False, "values": False}
+
+    def on_metadata(tag, attributes):
+        if tag == "metadataType":
+            types.append(attributes.get("name", ""))
+        elif tag == "futureMetadata":
+            where["future"] = attributes.get("name") == "XLRICHVALUE"
+        elif tag == "valueMetadata":
+            where["values"] = True
+        elif tag == "rvb" and where["future"]:
+            future.append(_number(attributes.get("i")))
+        elif tag == "rc" and where["values"]:
+            cells.append((_number(attributes.get("t")), _number(attributes.get("v"))))
+
+    def off_metadata(tag, _text):
+        if tag == "futureMetadata":
+            where["future"] = False
+        elif tag == "valueMetadata":
+            where["values"] = False
+
+    package.walk(metadata, on_metadata, off_metadata)
+    keys: List[List[str]] = []
+    package.walk(structures, lambda tag, attributes: keys.append([]) if tag == "s" else
+                 keys[-1].append(attributes.get("n", "")) if tag == "k" and keys else None)
+    images: List[Optional[int]] = []  # relationship index of each rich value
+    found: List[Optional[str]] = []
+
+    def on_value(tag, attributes):
+        if tag == "rv":
+            images.append(None)
+            found.clear()
+            found.append(attributes.get("s"))
+
+    def off_value(tag, text):
+        if tag == "v" and found:
+            found.append(text)
+        elif tag == "rv" and found:
+            structure = _number(found[0])
+            names = keys[structure] if 0 <= structure < len(keys) else []
+            if "_rvRel:LocalImageIdentifier" in names:
+                position = names.index("_rvRel:LocalImageIdentifier") + 1
+                if position < len(found):
+                    images[-1] = _number(found[position])
+
+    package.walk(values, on_value, off_value)
+    ids: List[str] = []
+    package.walk(rels, lambda tag, attributes: ids.append(attributes.get("r:id", "")) if tag == "rel" else None)
+    targets = package.relationships(rels)
+    pictures: Dict[str, str] = {}
+    for index, (kind, block) in enumerate(cells, start=1):
+        if not (0 < kind <= len(types) and types[kind - 1] == "XLRICHVALUE" and 0 <= block < len(future)):
+            continue
+        value = future[block]
+        image = images[value] if 0 <= value < len(images) else None
+        rel = targets.get(ids[image]) if image is not None and 0 <= image < len(ids) else None
+        if rel is not None and not rel.external and rel.target in package:
+            pictures[str(index)] = rel.target
+    return pictures
+
+
+def _number(text: Optional[str]) -> int:
+    return int(text) if text and text.isdecimal() and len(text) < 10 else -1
+
+
+def image_from_part(package: Package, part: str, sheet: str, first: Optional[str], last: Optional[str],
+                    description: Optional[str], read_media: Callable[[str], bytes]) -> SheetImage:
+    return _image(package, part, sheet, first, last, description, read_media)
+
+
 def _image(package: Package, part: str, sheet: str, first: Optional[str], last: Optional[str],
            description: Optional[str], read_media: Callable[[str], bytes]) -> SheetImage:
     try:

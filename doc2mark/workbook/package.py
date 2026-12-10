@@ -205,6 +205,11 @@ class Package:
     def __contains__(self, part: str) -> bool:
         return part.casefold() in self._parts
 
+    def find(self, suffix: str) -> Optional[str]:
+        """The first part (by name) whose name ends with ``suffix``, any case."""
+        suffix = suffix.casefold()
+        return next((name for name in sorted(self._parts) if name.endswith(suffix)), None)
+
     def size(self, part: str) -> int:
         return self._parts[part.casefold()].file_size
 

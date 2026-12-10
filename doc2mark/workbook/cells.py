@@ -132,8 +132,10 @@ class Styles:
 class CellReader:
     """Reads the stored cells of one workbook: ``t`` (type), ``s`` (style) and ``<v>`` text."""
 
-    def __init__(self, strings: SharedStrings, styles: Styles, date1904: bool):
+    def __init__(self, strings: SharedStrings, styles: Styles, date1904: bool,
+                 pictures: Optional[Dict[str, str]] = None):
         self.strings, self.styles = strings, styles
+        self.pictures = pictures or {}  # value-metadata index -> picture part, for pictures placed in cells
         self._temporal = styles.temporal
         self._epoch = CALENDAR_MAC_1904 if date1904 else CALENDAR_WINDOWS_1900
         self._dates: Dict[tuple, CellValue] = {}
@@ -164,6 +166,8 @@ class CellReader:
             return text in ("1", "true")
         if ctype == "e":
             return CellError(text)
+        if ctype.startswith("vm"):  # an error value; Excel's stand-in for a picture placed in the cell
+            return None if ctype[2:] in self.pictures else CellError(text)
         if ctype == "d":
             try:
                 return from_ISO8601(text)

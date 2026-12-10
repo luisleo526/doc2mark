@@ -174,6 +174,17 @@ def test_a_stream_without_a_name_reads_like_the_file():
     assert by_stream["sheets"] == by_path["sheets"]
 
 
+def test_a_picture_placed_in_a_cell_is_a_picture_not_an_error(sample_documents_dir):
+    """Excel stores a picture placed in a cell as the error #VALUE! with a pointer to the picture."""
+    result = read(sample_documents_dir / "sample_spreadsheet_incell.xlsx", "--rows", "--render", "--read-images")
+    images = result["sheets"][0]["images"]
+    assert [(image["from_cell"], image["to_cell"], image["mime_type"]) for image in images] == [
+        ("B4", "B4", "image/png")], images
+    assert images[0]["read_bytes"] == images[0]["size"] > 0
+    assert "#VALUE!" not in json.dumps(result, ensure_ascii=False)
+    assert "picture (not included): at B4 (image/png" in result["render"]
+
+
 def test_merged_category_total_counts_every_row(e2e_dir):
     """30,000 rows whose Category is merged down blocks of 1,000: the total of one category is the sum of its
     1,000 rows, not of the one row that stores the label."""

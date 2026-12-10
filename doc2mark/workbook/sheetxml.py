@@ -70,6 +70,8 @@ class SheetXml:
                 else:
                     last_column = column
                 ctype, style = attributes.get("t"), attributes.get("s")
+                if ctype == "e" and "vm" in attributes:  # maybe a picture placed in the cell
+                    ctype = "vm" + attributes["vm"]
                 text = formula = None
                 in_cell = True
             elif tag == "v":

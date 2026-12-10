@@ -19,7 +19,7 @@ from doc2mark.workbook import cells as k
 from doc2mark.workbook.cells import CellReader, Styles, text_kind
 from doc2mark.workbook.delimited import Delimited, caster
 from doc2mark.workbook.delimited import text_kind as field_kind
-from doc2mark.workbook.drawings import read_drawing
+from doc2mark.workbook.drawings import image_from_part, in_cell_pictures, read_drawing
 from doc2mark.workbook.layout import Grid, TablePlan, find_tables
 from doc2mark.workbook.model import (
     CellError,
@@ -572,7 +572,7 @@ class _XlsxBook:
                     self.strings.load(stream, rel.target, self.clock)
             elif rel.kind == "styles" and rel.target in package and not self.styles.formats:
                 self.styles.load(package, rel.target)
-        self.cells = CellReader(self.strings, self.styles, bool(date1904))
+        self.cells = CellReader(self.strings, self.styles, bool(date1904), in_cell_pictures(package))
         sheets: List[Sheet] = []
         headers: Dict[str, Dict[Tuple[int, int], str]] = {}
         for index, (name, state, rid) in enumerate(entries):
@@ -594,8 +594,8 @@ class _XlsxBook:
 
     def _worksheet(self, index: int, name: str, state: str, part: str):
         limits, clock, budget = self.limits, self.clock, self.budget
-        grid, hidden_rows, samples = Grid(), [], []
-        kind = self.cells.kind
+        grid, hidden_rows, samples, placed = Grid(), [], [], []
+        kind, pictures = self.cells.kind, self.cells.pictures
         with self.package.open(part) as stream:
             xml = SheetXml(stream, part, clock, limits)
             for number, hidden, cells in xml.rows():
@@ -611,6 +611,9 @@ class _XlsxBook:
                             codes.append(column << 4 | found)
                             if found == k.UNCACHED and len(samples) < _MAX_SAMPLES:
                                 samples.append((number, column, _formula(formula)))
+                        elif pictures and ctype and ctype[2:] in pictures and ctype.startswith("vm"):
+                            budget.add("annotations", 1, "max_annotations")
+                            placed.append((number, column, pictures[ctype[2:]]))
                 if codes:
                     grid.add(number, codes)
                     budget.add("cells", len(codes), "max_cells")
@@ -625,6 +628,9 @@ class _XlsxBook:
         links, sheet_links = self._links(xml.links, rels)
         comments, sheet_comments = self._comments(rels)
         images, charts = self._drawing(rels, xml.drawing, name, part)
+        for row, column, picture in placed:  # pictures placed in a cell: anchored to it
+            reference = f"{get_column_letter(column)}{row}"
+            images.append(image_from_part(self.package, picture, name, reference, reference, None, self._read_media))
         source = _XlsxSheet(self, part)
         self._sources.append(source)
         tables, headers = _make_tables(name, grid, source, clock, budget, self.state, samples, links, comments,
