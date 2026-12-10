@@ -27,9 +27,10 @@ class InvalidWorkbookError(WorkbookError):
 class WorkbookLimitError(WorkbookError):
     """The file is larger than the :class:`WorkbookLimits` allow.
 
-    Attributes:
-        limit: the :class:`WorkbookLimits` field that was exceeded, e.g. ``"max_rows"``.
-        allowed: its value.
+    Fields:
+
+    * ``limit``: the :class:`WorkbookLimits` field that was exceeded, e.g. ``"max_rows"``.
+    * ``allowed``: its value.
     """
 
     def __init__(self, limit: str, allowed: Union[int, float], detail: str = ""):
@@ -46,20 +47,21 @@ class WorkbookLimitError(WorkbookError):
 class WorkbookLimits:
     """Bounds on the work one workbook may cause. Exceeding one raises :class:`WorkbookLimitError`.
 
-    Attributes:
-        max_sheets: sheets in the workbook.
-        max_rows: rows with content, per sheet.
-        max_columns: columns with content, per sheet.
-        max_cells: cells with content in the workbook; also the size (rows x columns) of all its tables
-            together, because :meth:`Table.iter_rows` returns the blank cells of a table too.
-        max_merges: merged ranges in the workbook.
-        max_annotations: hyperlinks and comments in the workbook.
-        max_value_bytes: one cell's text, in UTF-8. The default holds the longest text Excel accepts.
-        max_total_bytes: the whole file, uncompressed.
-        max_media_bytes: picture bytes handed out by :meth:`SheetImage.read`, together.
-        max_seconds: reading time of :func:`~doc2mark.read_workbook`, and again of each
-            :meth:`Table.iter_rows` pass. What the caller does between two rows does not count.
-            ``None`` means no time limit.
+    Fields:
+
+    * ``max_sheets``: sheets in the workbook.
+    * ``max_rows``: rows with content, per sheet.
+    * ``max_columns``: columns with content, per sheet.
+    * ``max_cells``: cells with content in the workbook; also the size (rows x columns) of all its tables
+      together, because :meth:`Table.iter_rows` returns the blank cells of a table too.
+    * ``max_merges``: merged ranges in the workbook.
+    * ``max_annotations``: hyperlinks and comments in the workbook.
+    * ``max_value_bytes``: one cell's text, in UTF-8. The default holds the longest text Excel accepts.
+    * ``max_total_bytes``: the whole file, uncompressed.
+    * ``max_media_bytes``: picture bytes handed out by :meth:`SheetImage.read`, together.
+    * ``max_seconds``: reading time of :func:`~doc2mark.read_workbook`, and again of each
+      :meth:`Table.iter_rows` pass. What the caller does between two rows does not count.
+      ``None`` means no time limit.
     """
 
     max_sheets: int = 256
@@ -104,17 +106,18 @@ CellValue = Union[None, str, int, float, bool, datetime.datetime, datetime.date,
 class Column:
     """One column of a :class:`Table`.
 
-    Attributes:
-        name: the header text, unique within the table. Rows of a multi-row header are joined top-down
-            with ``/``; a column without a header is ``column_<letter>``; a repeated name gets ``_2``,
-            ``_3``, ...
-        letter: the column's letter in the sheet.
-        index: the column's number in the sheet (``A`` is 1).
-        type: ``text``, ``integer``, ``float``, ``boolean``, ``date``, ``datetime``, ``time``,
-            ``duration``, ``mixed`` (values of several kinds) or ``unknown`` (no value to tell from).
-            Summary rows, errors and formulas without a stored value are not counted.
-        number_format: the number format of the column's first cells, e.g. ``0.0%``. A hint for display
-            only: values are never rounded to it.
+    Fields:
+
+    * ``name``: the header text, unique within the table. Rows of a multi-row header are joined top-down
+      with ``/``; a column without a header is ``column_<letter>``; a repeated name gets ``_2``,
+      ``_3``, ...
+    * ``letter``: the column's letter in the sheet.
+    * ``index``: the column's number in the sheet (``A`` is 1).
+    * ``type``: ``text``, ``integer``, ``float``, ``boolean``, ``date``, ``datetime``, ``time``,
+      ``duration``, ``mixed`` (values of several kinds) or ``unknown`` (no value to tell from).
+      Summary rows, errors and formulas without a stored value are not counted.
+    * ``number_format``: the number format of the column's first cells, e.g. ``0.0%``. A hint for display
+      only: values are never rounded to it.
     """
 
     name: str
@@ -128,17 +131,18 @@ class Column:
 class Row:
     """One data row of a :class:`Table`. ``row["Column name"]`` is that column's value.
 
-    Attributes:
-        number: the row's number in the sheet.
-        values: one value per table column, in column order.
-        filled_from: ``{column name: cell}`` for the values that come from a merged range, with the cell
-            that stores the value.
-        hidden: the row is hidden in the sheet.
-        summary: a section or total row: one wide merged label, alone or with totals.
-        links: ``{column name: target}`` of the row's hyperlinks.
-        comments: ``{column name: text}`` of the row's comments and notes.
-        uncached_formulas: ``{column name: formula}`` of the cells whose formula has no stored value
-            (their value is ``None``). The formula is ``None`` where the file does not spell it out.
+    Fields:
+
+    * ``number``: the row's number in the sheet.
+    * ``values``: one value per table column, in column order.
+    * ``filled_from``: ``{column name: cell}`` for the values that come from a merged range, with the cell
+      that stores the value.
+    * ``hidden``: the row is hidden in the sheet.
+    * ``summary``: a section or total row: one wide merged label, alone or with totals.
+    * ``links``: ``{column name: target}`` of the row's hyperlinks.
+    * ``comments``: ``{column name: text}`` of the row's comments and notes.
+    * ``uncached_formulas``: ``{column name: formula}`` of the cells whose formula has no stored value
+      (their value is ``None``). The formula is ``None`` where the file does not spell it out.
     """
 
     __slots__ = ("number", "values", "filled_from", "hidden", "summary", "links", "comments",
@@ -186,17 +190,18 @@ class UncachedFormula:
 class Table:
     """A table found on a sheet.
 
-    Attributes:
-        sheet: the sheet's name.
-        range: the header and data cells, e.g. ``A3:I12``.
-        title_rows: rows of text above the header.
-        header_rows: row numbers of the header.
-        columns: the columns, left to right.
-        row_count: how many rows :meth:`iter_rows` returns.
-        summary_rows: row numbers of the section and total rows among them.
-        uncached_formulas: the table's first formulas without a stored value (at most 1,000 per sheet);
-            ``Row.uncached_formulas`` has all of them.
-        uncached_formula_count: how many there are.
+    Fields:
+
+    * ``sheet``: the sheet's name.
+    * ``range``: the header and data cells, e.g. ``A3:I12``.
+    * ``title_rows``: rows of text above the header.
+    * ``header_rows``: row numbers of the header.
+    * ``columns``: the columns, left to right.
+    * ``row_count``: how many rows :meth:`iter_rows` returns.
+    * ``summary_rows``: row numbers of the section and total rows among them.
+    * ``uncached_formulas``: the table's first formulas without a stored value (at most 1,000 per sheet);
+      ``Row.uncached_formulas`` has all of them.
+    * ``uncached_formula_count``: how many there are.
     """
 
     sheet: str
@@ -226,13 +231,14 @@ class Table:
 class SheetImage:
     """A picture on a sheet.
 
-    Attributes:
-        sheet: the sheet's name.
-        from_cell: the cell under the picture's top-left corner, ``None`` when it is not tied to a cell.
-        to_cell: the cell under its bottom-right corner, ``None`` when the file does not say.
-        mime_type: taken from the picture's own bytes (``application/octet-stream`` when unknown).
-        size: in bytes.
-        description: its alternative text, when it has one.
+    Fields:
+
+    * ``sheet``: the sheet's name.
+    * ``from_cell``: the cell under the picture's top-left corner, ``None`` when it is not tied to a cell.
+    * ``to_cell``: the cell under its bottom-right corner, ``None`` when the file does not say.
+    * ``mime_type``: taken from the picture's own bytes (``application/octet-stream`` when unknown).
+    * ``size``: in bytes.
+    * ``description``: its alternative text, when it has one.
     """
 
     sheet: str
@@ -252,13 +258,14 @@ class SheetImage:
 class ChartSeries:
     """One series of a chart.
 
-    Attributes:
-        name: the series' name, ``None`` when the file does not store it.
-        categories_range: where its categories (x values) come from, as written in the file.
-        values_range: where its values come from.
-        categories: the categories stored with the chart (at most 5,000), empty when none are.
-        values: the values stored with the chart, likewise.
-        name_range: the cell the name comes from.
+    Fields:
+
+    * ``name``: the series' name, ``None`` when the file does not store it.
+    * ``categories_range``: where its categories (x values) come from, as written in the file.
+    * ``values_range``: where its values come from.
+    * ``categories``: the categories stored with the chart (at most 5,000), empty when none are.
+    * ``values``: the values stored with the chart, likewise.
+    * ``name_range``: the cell the name comes from.
     """
 
     name: Optional[str]
@@ -273,13 +280,14 @@ class ChartSeries:
 class SheetChart:
     """A chart on a sheet.
 
-    Attributes:
-        sheet: the sheet's name.
-        type: ``bar``, ``line``, ``pie``, ``scatter``, ...; ``bar+line`` for a combined chart.
-        title: the chart's title, when it has one.
-        from_cell: as for :class:`SheetImage`.
-        to_cell: as for :class:`SheetImage`.
-        series: the data series.
+    Fields:
+
+    * ``sheet``: the sheet's name.
+    * ``type``: ``bar``, ``line``, ``pie``, ``scatter``, ...; ``bar+line`` for a combined chart.
+    * ``title``: the chart's title, when it has one.
+    * ``from_cell``: as for :class:`SheetImage`.
+    * ``to_cell``: as for :class:`SheetImage`.
+    * ``series``: the data series.
     """
 
     sheet: str
@@ -297,19 +305,20 @@ class SheetChart:
 class Sheet:
     """One sheet.
 
-    Attributes:
-        name: the sheet's name.
-        index: its position in :attr:`Workbook.sheets`, from 0.
-        kind: ``worksheet``, ``chartsheet`` or ``other`` (a dialog or macro sheet, not read).
-        state: ``visible``, ``hidden`` or ``veryHidden``. Hidden sheets are read like any other.
-        hidden_rows: numbers of the hidden rows, down to the last row with content.
-        hidden_columns: letters of the hidden columns, up to the last column with content.
-        merges: the merged ranges, e.g. ``A1:C1``.
-        images: the pictures.
-        charts: the charts.
-        tables: the tables, top to bottom and left to right.
-        links: ``{cell or range: target}`` of every hyperlink.
-        comments: ``{cell: text}`` of every comment and note.
+    Fields:
+
+    * ``name``: the sheet's name.
+    * ``index``: its position in :attr:`Workbook.sheets`, from 0.
+    * ``kind``: ``worksheet``, ``chartsheet`` or ``other`` (a dialog or macro sheet, not read).
+    * ``state``: ``visible``, ``hidden`` or ``veryHidden``. Hidden sheets are read like any other.
+    * ``hidden_rows``: numbers of the hidden rows, down to the last row with content.
+    * ``hidden_columns``: letters of the hidden columns, up to the last column with content.
+    * ``merges``: the merged ranges, e.g. ``A1:C1``.
+    * ``images``: the pictures.
+    * ``charts``: the charts.
+    * ``tables``: the tables, top to bottom and left to right.
+    * ``links``: ``{cell or range: target}`` of every hyperlink.
+    * ``comments``: ``{cell: text}`` of every comment and note.
     """
 
     name: str
@@ -331,10 +340,11 @@ class Workbook:
     """An open workbook. Close it, or use it in a ``with`` statement: rows and pictures are read from the
     file on demand.
 
-    Attributes:
-        format: ``xlsx``, ``xlsm``, ``xls``, ``csv`` or ``tsv``.
-        sheets: every sheet, in workbook order.
-        schema_version: :data:`WORKBOOK_SCHEMA_VERSION`.
+    Fields:
+
+    * ``format``: ``xlsx``, ``xlsm``, ``xls``, ``csv`` or ``tsv``.
+    * ``sheets``: every sheet, in workbook order.
+    * ``schema_version``: :data:`WORKBOOK_SCHEMA_VERSION`.
     """
 
     format: str
