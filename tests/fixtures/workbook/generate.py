@@ -11,7 +11,7 @@ invented.
 
 Needs openpyxl, XlsxWriter and Pillow. The ``.xls`` (BIFF8) is converted from ``j_legacy_merges.xlsx`` with
 LibreOffice (``soffice`` on PATH); without it the ``.xls`` is skipped and the manifest says so. The committed files
-were made with openpyxl 3.1.5, XlsxWriter 3.2 and LibreOffice 24.2.
+were made with openpyxl 3.1.5, XlsxWriter 3.3.5 and LibreOffice 24.2.
 """
 from __future__ import annotations
 
@@ -568,7 +568,7 @@ EXPECT = {
     "i_tw_orders.xlsx": {"sheets": {"訂單": {
         "summary_rows": {"12": ["合計", "合計", None, "合計", "合計", "合計", None, None, 146600]},
         "range": "A3:I12",
-        "types": {"區域": "text", "日期": "date", "數量": "integer", "單價": "float", "金額": "integer"}}}},
+        "types": {"區域": "text", "日期": "date", "數量": "integer", "單價": "float", "金額": "float"}}}},
     "k_offset_title.xlsx": {"sheets": {"Inventory": {"range": "C6:E11"}}},
 }
 
