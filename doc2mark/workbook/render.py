@@ -40,7 +40,8 @@ def render_for_model(workbook: Workbook, *, max_chars: Optional[int] = None) -> 
         parts.append(f"## Sheet {sheet.index + 1} of {count}: {_one_line(sheet.name)}\n" + "".join(
             f"- {note}\n" for note in _sheet_notes(sheet)))
         for number, table in enumerate(sheet.tables, 1):
-            head = f"### Table {number} of {len(sheet.tables)}: {table.range}, {table.row_count:,} rows\n"
+            rows = f"{table.row_count:,} row" + ("" if table.row_count == 1 else "s")
+            head = f"### Table {number} of {len(sheet.tables)}: {table.range}, {rows}\n"
             head += "".join(f"- {note}\n" for note in _table_notes(table))
             parts.append(head)
             parts.append(_Body(table))

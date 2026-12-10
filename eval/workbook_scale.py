@@ -67,7 +67,8 @@ def main() -> int:
     wide = out / f"wide_{args.rows}x20.xlsx"
     if not wide.exists():
         build.wide_workbook(wide, args.rows)
-    results = [run(f"scale {args.rows}x20 scan + full iteration", wide, "--sum", "col_1")]
+    results = [run(f"scale {args.rows}x20 scan + full iteration", wide, "--sum", "col_1"),
+               run(f"deadline: max_seconds=0.5 on the {args.rows}x20 workbook", wide, "--limit", "max_seconds=0.5")]
     merged, category, expected, first = build.merged_category_workbook(out / "merged_30000.xlsx", 30_000, 1_000)
     results.append(run(f"merged category 30000 rows, total of {category} (expected {expected}, first row {first})",
                        merged, "--sum", "Units", "--where", f"Category={category}"))

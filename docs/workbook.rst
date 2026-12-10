@@ -100,10 +100,17 @@ share the rest; a table that does not fit ends with ``[N more rows of this table
    ### Table 1 of 1: A3:I12, 9 rows
    - title (row 1): 2026年11月 訂單明細
    - summary rows (a section or total label merged across columns): 12
+   - number formats (for display only; the values below are exact): 單價: "NT$"#,##0; 金額: "NT$"#,##0
 
    (row),區域,訂單編號,日期,客戶代號,客戶,品項,數量,單價,金額
    4,北區,SO-2611-001,2026-11-02,C00123,測試公司甲,工業螺絲 M6,500,3.2,1600
    5,北區,SO-2611-004,2026-11-09,C00456,測試公司乙,電源模組 12V,40,890,35600
+   ...
+   11,南區,SO-2611-008,2026-11-25,C01001,測試公司丁,鋼板 5mm,10,2980,29800
+   12,合計,合計,,合計,合計,合計,,,146600
+
+(``tests/fixtures/workbook/i_tw_orders.xlsx``, first sheet.) Row 12's merged label ``合計`` (``A12:H12``)
+fills the text columns it covers and not ``日期``, ``數量`` or ``單價``.
 
 Limits and errors
 -----------------
