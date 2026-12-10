@@ -57,7 +57,7 @@ def test_rule1_merged_cells_header_labels_fill_and_summary_rows(tmp_path):
     ws["A5"] = "Section B"  # a row that is only a wide label
     ws.merge_cells("A5:D5")
     ws["A6"], ws["B6"], ws["C6"], ws["D6"] = "South", 5, 6, "z"
-    ws["A7"], ws["B7"], ws["C7"] = "Total", 9, 12  # a wide label with totals
+    ws["A7"], ws["C7"] = "Total", 12  # a wide label with totals
     ws.merge_cells("A7:B7")
     with read_workbook(save(wb, tmp_path)) as book:
         table = only_table(book)
@@ -68,7 +68,7 @@ def test_rule1_merged_cells_header_labels_fill_and_summary_rows(tmp_path):
     assert rows[3].filled_from == {}
     assert rows[5].summary and rows[5].values == ("Section B", None, None, "Section B")  # text only where text fits
     assert rows[5].filled_from == {"Note": "A5"}
-    assert rows[7].summary and rows[7].values == ("Total", 9, 12, None)  # "Total" never lands in Q1/Jan
+    assert rows[7].summary and rows[7].values == ("Total", None, 12, None)  # "Total" never lands in Q1/Jan
     assert not rows[6].summary and table.summary_rows == (5, 7)
 
 
