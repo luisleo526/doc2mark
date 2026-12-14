@@ -338,6 +338,30 @@ More: [OCR](https://luisleo526.github.io/doc2mark/ocr.html),
 [when pages are OCR'd](https://luisleo526.github.io/doc2mark/ocr_policy.html),
 [caching](https://luisleo526.github.io/doc2mark/caching.html).
 
+### Bring your own vision model
+
+Pass an existing LangChain vision client to `ChatModelOCR`. The application owns
+the client, credentials, generation settings, and retry policy. Install the
+LangChain integration for your chosen provider. The adapter accepts standard
+base64 image blocks and needs no OpenAI key.
+
+```python
+from doc2mark import UnifiedDocumentLoader
+from doc2mark.ocr import ChatModelOCR, OCRConfig
+
+def make_loader(vision_model, model_id):
+    provider = ChatModelOCR(
+        vision_model, model_id=model_id, config=OCRConfig(structured=False)
+    )
+    return UnifiedDocumentLoader(ocr_provider=provider)
+```
+
+Use a unique, non-secret `model_id` per deployment and generation configuration
+when caching. For models with `with_structured_output(schema, include_raw=True)`,
+omit the config to enable structured extraction. Page images are supported.
+Keep `context_pages=0` because neighboring PDF attachments depend on provider
+support. The model must return LangChain messages for token usage tracking.
+
 ## Documentation
 
 - [Quickstart](https://luisleo526.github.io/doc2mark/quickstart.html) and a
