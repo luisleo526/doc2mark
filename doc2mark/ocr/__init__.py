@@ -31,6 +31,7 @@ from doc2mark.ocr.cache import (
 # Import and register providers
 from doc2mark.ocr.openai import OpenAIOCR, VisionAgent
 from doc2mark.ocr.tesseract import TesseractOCR
+from doc2mark.ocr.chat_model import ChatModelOCR
 
 # Vertex AI provider (optional - requires langchain-google-genai)
 try:
@@ -197,6 +198,7 @@ __all__ = [
     'create_ocr_cache',
 
     # Providers
+    'ChatModelOCR',
     'OpenAIOCR',
     'TesseractOCR',
     'VertexAIOCR',

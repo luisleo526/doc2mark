@@ -43,9 +43,13 @@ try:
     from langchain_core.messages import HumanMessage, SystemMessage
     from langchain_core.prompts import ChatPromptTemplate
     from langchain_core.runnables import RunnableLambda
-    from langchain_openai import ChatOpenAI
+    CORE_AVAILABLE = True
+except ImportError:
+    CORE_AVAILABLE = False
 
-    LANGCHAIN_AVAILABLE = True
+try:
+    from langchain_openai import ChatOpenAI
+    LANGCHAIN_AVAILABLE = CORE_AVAILABLE
 except ImportError:
     LANGCHAIN_AVAILABLE = False
 
@@ -108,7 +112,7 @@ def convert_image_to_supported_format(image_data: bytes) -> Tuple[bytes, str]:
 def prepare_prompt(data: Dict[str, str]) -> "ChatPromptTemplate":
     """Prepare prompt for LangChain batch processing."""
     
-    if not LANGCHAIN_AVAILABLE:
+    if not CORE_AVAILABLE:
         raise ImportError("LangChain is required for prepare_prompt function")
 
     prompt_text = data.get('prompt', DEFAULT_OCR_PROMPT)
@@ -429,8 +433,8 @@ class OpenAIOCR(BaseOCR):
                 request when set (some models, such as reasoning models, may reject them)
             **kwargs: Further request settings, sent with every request
         """
-        # Use provided API key or fall back to environment variable
-        api_key = api_key or os.environ.get('OPENAI_API_KEY')
+        if self.requires_api_key:
+            api_key = api_key or os.environ.get('OPENAI_API_KEY')
         super().__init__(api_key, config)
 
         cfg = config or OCRConfig()
@@ -463,7 +467,7 @@ class OpenAIOCR(BaseOCR):
         self.timeout = timeout
         self.max_retries = max_retries
         resolved_base_url = base_url if base_url is not _UNSET else cfg.base_url
-        self.base_url = resolved_base_url or os.environ.get('OPENAI_BASE_URL')
+        self.base_url = None if not self.requires_api_key else resolved_base_url or os.environ.get('OPENAI_BASE_URL')
         sampling = {"top_p": top_p, "frequency_penalty": frequency_penalty, "presence_penalty": presence_penalty}
         self.model_kwargs = {**kwargs, **{key: value for key, value in sampling.items() if value is not None}}
 
@@ -492,6 +496,9 @@ class OpenAIOCR(BaseOCR):
             self.default_prompt = DEFAULT_OCR_PROMPT
 
         self._vision_agent = None
+
+        if not self.requires_api_key:
+            return
 
         logger.info(f"🤖 Initializing OpenAI OCR with comprehensive configuration:")
         logger.info(f"   - Model: {self.model}")
