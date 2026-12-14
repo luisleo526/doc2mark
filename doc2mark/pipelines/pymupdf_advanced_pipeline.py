@@ -2510,6 +2510,13 @@ class PDFLoader:
                     entry["mime_type"] = item.mime_type
                 simple_content.append(entry)
 
+            else:
+                continue
+            if getattr(self, "_layout_sources", False):
+                box = self._layout_boxes.get(id(item))
+                if box is not None:
+                    simple_content[-1]["bbox"] = tuple(round(v, 3) for v in box)
+
         return simple_content
 
     def _reading_order(self, page, page_num: int, items: List[SimpleContent],
@@ -2543,6 +2550,13 @@ class PDFLoader:
             if item.type == "text:footnote" and not layout.anchored:
                 layout = replace(layout, anchored=True, edge=True)   # footnotes close the page
             return layout
+
+        if getattr(self, "_layout_sources", False):
+            self._layout_boxes = {}
+            for item in items:
+                original = getattr(item, "layout", None) or regions.get(id(item))
+                if original is not None and original.box:
+                    self._layout_boxes[id(item)] = original.box
 
         if rotated:
             group_tops: Dict[Any, float] = {}

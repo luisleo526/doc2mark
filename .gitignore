@@ -237,3 +237,5 @@ docs/_templates/
 
 # OMC state
 .omc/
+# Generated local retrieval bundle
+/artifacts/layout/North-Pier-benchmark.zip

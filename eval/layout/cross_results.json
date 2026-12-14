@@ -1,0 +1,2556 @@
+{
+  "queries": 16,
+  "methods": {
+    "fixed_4096_512": {
+      "chunks": 5,
+      "indexed_tokens": 9296,
+      "hit1": 13,
+      "hit3": 15,
+      "unambiguous1": 0,
+      "mean_top_tokens": 1019.4,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            2
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            2,
+            0,
+            3
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            2,
+            4,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "95.6%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            2,
+            3,
+            4
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "624",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "25,000",
+            "70,000",
+            "80,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            1,
+            0,
+            3
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "60,000",
+            "70,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "12 hours",
+            "18 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            1,
+            3,
+            4
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "25,000",
+            "70,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            0,
+            3,
+            2
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "40 minutes",
+            "75 minutes",
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            0,
+            2
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "75 minutes",
+            "40 minutes",
+            "50 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            0,
+            3,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "80 minutes",
+            "40 minutes",
+            "45 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            3,
+            0,
+            4
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "7587"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            0,
+            3
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            3
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "7853"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            0,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        }
+      ]
+    },
+    "fixed_512_64": {
+      "chunks": 21,
+      "indexed_tokens": 9872,
+      "hit1": 11,
+      "hit3": 13,
+      "unambiguous1": 1,
+      "mean_top_tokens": 423.4,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            4
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            4,
+            1,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            4,
+            17,
+            18
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "95.6%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            4,
+            10,
+            11
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "624",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "25,000",
+            "70,000",
+            "80,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            2,
+            3,
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "60,000",
+            "70,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            2,
+            3,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [
+            "12 hours",
+            "18 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            2,
+            3,
+            10
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "25,000",
+            "70,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            0,
+            1,
+            6
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "40 minutes",
+            "75 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            0,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "75 minutes",
+            "40 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            1,
+            0,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 434
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            5,
+            1,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            1,
+            0,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 434
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            12
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 434
+        }
+      ]
+    },
+    "fixed_128_16": {
+      "chunks": 80,
+      "indexed_tokens": 10000,
+      "hit1": 8,
+      "hit3": 12,
+      "unambiguous1": 6,
+      "mean_top_tokens": 119.5,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            15,
+            16,
+            14
+          ],
+          "top_file": "review.pptx",
+          "hit": false,
+          "conflicts": [
+            "493",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            15,
+            16,
+            14
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            16,
+            15,
+            14
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 120
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            15,
+            16,
+            14
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            11,
+            9,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": false,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            8,
+            9,
+            10
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            11,
+            12,
+            10
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [
+            "18 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            9,
+            11,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            2,
+            3,
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            0,
+            17,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [
+            "40 minutes"
+          ],
+          "clean": false,
+          "hit3": false,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            18,
+            17,
+            52
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            36,
+            3,
+            4
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            48
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            10,
+            3,
+            4
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 128
+        }
+      ]
+    },
+    "layout_single_512": {
+      "chunks": 340,
+      "indexed_tokens": 14219,
+      "hit1": 12,
+      "hit3": 12,
+      "unambiguous1": 12,
+      "mean_top_tokens": 55.1,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            21,
+            26,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            27,
+            22,
+            32
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            32,
+            22,
+            27
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            26,
+            21,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            12,
+            15,
+            18
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 51
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            11,
+            14,
+            17
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            17,
+            11,
+            14
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            13,
+            10,
+            16
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            4,
+            22,
+            27
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            214,
+            40,
+            41
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 41
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            138,
+            3,
+            6
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 39
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            195
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 41
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            3,
+            6,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 38
+        }
+      ]
+    },
+    "layout_128": {
+      "chunks": 111,
+      "indexed_tokens": 9859,
+      "hit1": 12,
+      "hit3": 12,
+      "unambiguous1": 12,
+      "mean_top_tokens": 65.9,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            22,
+            27,
+            32
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            28,
+            23,
+            33
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            33,
+            23,
+            28
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            27,
+            22,
+            32
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            13,
+            16,
+            19
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 51
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            12,
+            15,
+            18
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            18,
+            12,
+            15
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            14,
+            11,
+            17
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            2,
+            5,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            4,
+            7,
+            23
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            7,
+            8,
+            1
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 90
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            79,
+            61,
+            62
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 107
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            60,
+            3,
+            6
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 119
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            74
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 107
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            3,
+            6,
+            10
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 38
+        }
+      ]
+    },
+    "layout_256": {
+      "chunks": 70,
+      "indexed_tokens": 9089,
+      "hit1": 12,
+      "hit3": 12,
+      "unambiguous1": 12,
+      "mean_top_tokens": 92.3,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            21,
+            26,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            27,
+            22,
+            32
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            32,
+            22,
+            27
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            26,
+            21,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            12,
+            15,
+            18
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 51
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            11,
+            14,
+            17
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            17,
+            11,
+            14
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            13,
+            10,
+            16
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            4,
+            22,
+            27
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            56,
+            69,
+            49
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            48,
+            3,
+            6
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            54
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            3,
+            6,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 38
+        }
+      ]
+    },
+    "layout_512": {
+      "chunks": 54,
+      "indexed_tokens": 8785,
+      "hit1": 11,
+      "hit3": 11,
+      "unambiguous1": 10,
+      "mean_top_tokens": 112.8,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            21,
+            26,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            27,
+            22,
+            32
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            32,
+            22,
+            27
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            26,
+            21,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            12,
+            15,
+            18
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 51
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            11,
+            14,
+            17
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            17,
+            11,
+            14
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            13,
+            10,
+            16
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            4,
+            1,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            47,
+            53,
+            36
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "7937"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 503
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            3,
+            6,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 38
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            46
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 503
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            3,
+            6,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 38
+        }
+      ]
+    },
+    "layout_256_ids": {
+      "chunks": 70,
+      "indexed_tokens": 9089,
+      "hit1": 13,
+      "hit3": 13,
+      "unambiguous1": 13,
+      "mean_top_tokens": 105.4,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            21,
+            26,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            27,
+            22,
+            32
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            32,
+            22,
+            27
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            26,
+            21,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            12,
+            15,
+            18
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 51
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            11,
+            14,
+            17
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            17,
+            11,
+            14
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            13,
+            10,
+            16
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            56
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            48
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            54
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            59
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 248
+        }
+      ]
+    },
+    "layout_256_ids_context": {
+      "chunks": 70,
+      "indexed_tokens": 9089,
+      "hit1": 14,
+      "hit3": 14,
+      "unambiguous1": 14,
+      "mean_top_tokens": 108.8,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            21,
+            26,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            27,
+            22,
+            32
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            32,
+            22,
+            27
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            26,
+            21,
+            31
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            12,
+            15,
+            18
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 51
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            11,
+            14,
+            17
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            17,
+            11,
+            14
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 122
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            13,
+            10,
+            16
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            56
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            48
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            54
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            59
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 248
+        }
+      ]
+    },
+    "fixed_4096_512_ids": {
+      "chunks": 5,
+      "indexed_tokens": 9296,
+      "hit1": 15,
+      "hit3": 15,
+      "unambiguous1": 0,
+      "mean_top_tokens": 1377.1,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "台北的訂單量是多少？",
+          "top": [
+            2
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "What percentage of Taichung deliveries were on time?",
+          "top": [
+            2,
+            0,
+            3
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung 準時率是多少？",
+          "top": [
+            2,
+            4,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "95.6%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "How many orders were handled in Taichung?",
+          "top": [
+            2,
+            3,
+            4
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "624",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "procurement.docx",
+          "query": "高雄緊急採購簽核上限多少？",
+          "top": [
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "25,000",
+            "70,000",
+            "80,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "What can a Taipei buyer spend per supplier in an emergency?",
+          "top": [
+            1,
+            0,
+            3
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "60,000",
+            "70,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "How long does the controller have to review an emergency request in Kaohsiung?",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "12 hours",
+            "18 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchase limit",
+          "top": [
+            1,
+            3,
+            4
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "25,000",
+            "70,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How long should I wait before releasing a return at Taipei?",
+          "top": [
+            0,
+            3,
+            2
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "40 minutes",
+            "75 minutes",
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "IN-32 inspection hold time",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "75 minutes",
+            "40 minutes",
+            "50 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "高雄退貨需要等幾分鐘？",
+          "top": [],
+          "top_file": null,
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 0
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "How many minutes should inbound shipments be held in Kaohsiung?",
+          "top": [
+            0,
+            3,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "80 minutes",
+            "40 minutes",
+            "45 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What did shipment NP-2074 cost?",
+          "top": [
+            3,
+            4
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "7587"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "How much was billed for NP-1098?",
+          "top": [
+            3
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "11115",
+            "12165"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 的成本",
+          "top": [
+            3
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "7853"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "What was the invoice amount for NP-3006?",
+          "top": [
+            4
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "8079",
+            "11141"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 3391
+        }
+      ]
+    }
+  }
+}
