@@ -27,6 +27,7 @@ from doc2mark.core.base import (
 )
 # Main imports
 from doc2mark.core.loader import UnifiedDocumentLoader
+from doc2mark.layout import DocumentGraph, LayoutChunk, read_layout
 from doc2mark.ocr.base import OCRProvider, OCRConfig, OCRFactory, Task
 from doc2mark.ocr import OCR
 from doc2mark.ocr.schema import OCRPage, RawExtraction, Interpretation
@@ -51,6 +52,7 @@ from doc2mark.workbook import (
 )
 
 __all__ = [
+    'DocumentGraph', 'LayoutChunk', 'read_layout',
     # Main class
     'UnifiedDocumentLoader',
 

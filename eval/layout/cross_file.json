@@ -1,0 +1,18 @@
+[
+  ["review.pptx","台北的訂單量是多少？","624",["493","405","999"]],
+  ["review.pptx","What percentage of Taichung deliveries were on time?","95.6%",["98.4%","97.1%"]],
+  ["review.pptx","Kaohsiung 準時率是多少？","97.1%",["98.4%","95.6%"]],
+  ["review.pptx","How many orders were handled in Taichung?","493",["624","405","999"]],
+  ["procurement.docx","高雄緊急採購簽核上限多少？","60,000",["25,000","70,000","80,000"]],
+  ["procurement.docx","What can a Taipei buyer spend per supplier in an emergency?","80,000",["35,000","60,000","70,000"]],
+  ["procurement.docx","How long does the controller have to review an emergency request in Kaohsiung?","24 hours",["12 hours","18 hours"]],
+  ["procurement.docx","Taichung standard purchase limit","30,000",["35,000","25,000","70,000"]],
+  ["field-guide.pdf","How long should I wait before releasing a return at Taipei?","70 minutes",["40 minutes","75 minutes","80 minutes"]],
+  ["field-guide.pdf","IN-32 inspection hold time","45 minutes",["75 minutes","40 minutes","50 minutes"]],
+  ["field-guide.pdf","高雄退貨需要等幾分鐘？","80 minutes",["50 minutes","70 minutes","75 minutes"]],
+  ["field-guide.pdf","How many minutes should inbound shipments be held in Kaohsiung?","50 minutes",["80 minutes","40 minutes","45 minutes"]],
+  ["sales.xlsx","What did shipment NP-2074 cost?","7853",["7937","7587","6333"]],
+  ["sales.xlsx","How much was billed for NP-1098?","14517",["11115","12165","8079"]],
+  ["sales.xlsx","NP-2055 的成本","7587",["7853","7937","6333"]],
+  ["sales.xlsx","What was the invoice amount for NP-3006?","6273",["8079","11141","10091"]]
+]

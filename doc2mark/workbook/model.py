@@ -316,6 +316,7 @@ class Sheet:
     * ``merges``: the merged ranges, e.g. ``A1:C1``.
     * ``images``: the pictures.
     * ``charts``: the charts.
+    * ``formulas``: addresses and formulas when requested, subject to the annotation budget.
     * ``tables``: the tables, top to bottom and left to right.
     * ``links``: ``{cell or range: target}`` of every hyperlink.
     * ``comments``: ``{cell: text}`` of every comment and note.
@@ -333,6 +334,7 @@ class Sheet:
     tables: Tuple[Table, ...] = ()
     links: Dict[str, str] = field(default_factory=dict)
     comments: Dict[str, str] = field(default_factory=dict)
+    formulas: Dict[str, Optional[str]] = field(default_factory=dict)
 
 
 @dataclass

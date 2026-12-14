@@ -1324,7 +1324,7 @@ class DocxLoader(BaseOfficeLoader):
         content = result["content"]
         options = (extract_images, ocr_images, ocr_results_map, set())  # the set: pictures already emitted
         section, last_page = -1, 1
-        for block, page, block_section in blocks:
+        for block_no, (block, page, block_section) in enumerate(blocks, 1):
             while section < block_section:
                 if section >= 0:
                     self._add_story_items(stories[section], "footer", last_page, content, *options)
@@ -1335,6 +1335,9 @@ class DocxLoader(BaseOfficeLoader):
             self._add_block(block, content, *options)
             for item in content[start:]:
                 item["page"] = page
+                if getattr(self, "_layout_sources", False):
+                    item["source"] = {"body_block": block_no, "section": block_section + 1,
+                                      "element": "paragraph" if block.tag == _W_P else "table"}
             last_page = page
         # The last section's footers; a section without blocks (after a trailing section break)
         # still shows its headers and footers.

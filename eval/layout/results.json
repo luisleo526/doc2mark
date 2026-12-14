@@ -1,0 +1,4592 @@
+{
+  "queries": 29,
+  "methods": {
+    "fixed_4096_512": {
+      "chunks": 5,
+      "indexed_tokens": 9296,
+      "hit1": 26,
+      "hit3": 29,
+      "unambiguous1": 0,
+      "mean_top_tokens": 1677.4,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "624",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "624",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "95.6%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "95.6%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "1,248,000",
+            "810,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "80,000",
+            "30,000",
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "70,000",
+            "60,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "70,000",
+            "35,000",
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "30,000",
+            "80,000",
+            "60,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "60,000",
+            "30,000",
+            "35,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "25,000",
+            "70,000",
+            "80,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "12 hours",
+            "24 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "70 minutes",
+            "45 minutes",
+            "50 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "40 minutes",
+            "75 minutes",
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "75 minutes",
+            "40 minutes",
+            "50 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "45 minutes",
+            "70 minutes",
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "80 minutes",
+            "40 minutes",
+            "45 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "50 minutes",
+            "70 minutes",
+            "75 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "235000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "235000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "11115",
+            "10091"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "12165",
+            "11115"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [
+            "10091",
+            "12165",
+            "11115"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "8495",
+            "7587"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [
+            "8145",
+            "7587"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [
+            "8145",
+            "7587"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        }
+      ]
+    },
+    "fixed_512_64": {
+      "chunks": 21,
+      "indexed_tokens": 9872,
+      "hit1": 23,
+      "hit3": 29,
+      "unambiguous1": 0,
+      "mean_top_tokens": 466.1,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "624",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "624",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "95.6%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "95.6%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "1,248,000",
+            "810,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "80,000",
+            "30,000",
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "70,000",
+            "60,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "70,000",
+            "35,000",
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "30,000",
+            "80,000",
+            "60,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "60,000",
+            "30,000",
+            "35,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "25,000",
+            "70,000",
+            "80,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "12 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "70 minutes",
+            "45 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "40 minutes",
+            "75 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "75 minutes",
+            "40 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "45 minutes",
+            "70 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            1,
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 434
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            1,
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "50 minutes",
+            "75 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 434
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            1,
+            3
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "235000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            0,
+            5,
+            6
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            0,
+            12,
+            13
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "235000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            0,
+            2
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            0,
+            7
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            0,
+            12
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            0,
+            9
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            0,
+            10
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 512
+        }
+      ]
+    },
+    "fixed_128_16": {
+      "chunks": 80,
+      "indexed_tokens": 10000,
+      "hit1": 16,
+      "hit3": 25,
+      "unambiguous1": 8,
+      "mean_top_tokens": 127.4,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            1,
+            2,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            2,
+            1,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 120
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            1,
+            2,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            2,
+            1,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 120
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            1,
+            2,
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            3,
+            1
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "80,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            0,
+            3,
+            4
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            1,
+            3,
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            1,
+            3,
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [
+            "30,000"
+          ],
+          "clean": false,
+          "hit3": false,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            3,
+            1,
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            3,
+            0,
+            4
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            1,
+            3,
+            4
+          ],
+          "top_file": "procurement.docx",
+          "hit": false,
+          "conflicts": [
+            "12 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            0,
+            1,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            1,
+            0,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            2,
+            0,
+            3
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            2,
+            1,
+            3
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            5,
+            0,
+            2
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 128
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            5,
+            1,
+            2
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "235000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            0,
+            1,
+            23
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            0,
+            1,
+            42
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "235000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            1,
+            0,
+            9
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            1,
+            0,
+            31
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            1,
+            0,
+            51
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            0,
+            1,
+            4
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            0,
+            1,
+            36
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            0,
+            1,
+            41
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": false,
+          "tokens": 128
+        }
+      ]
+    },
+    "layout_single_512": {
+      "chunks": 340,
+      "indexed_tokens": 14219,
+      "hit1": 26,
+      "hit3": 29,
+      "unambiguous1": 26,
+      "mean_top_tokens": 57.0,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            2,
+            7,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            7,
+            2,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            12,
+            2,
+            7
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 20
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            3,
+            8,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 24
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            8,
+            3,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            13,
+            3,
+            8
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            6,
+            11,
+            1
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            3,
+            4,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            4,
+            3,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            6,
+            7,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            7,
+            6,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 52
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            1,
+            4,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 124
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            4,
+            1,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 126
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            8,
+            2,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            3,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 12
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            3,
+            1,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 12
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            3,
+            2,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 12
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            46,
+            4,
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 39
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            159,
+            4,
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 41
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            253,
+            4,
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 42
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            21,
+            4,
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 39
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            184,
+            4,
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 41
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            210,
+            4,
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 42
+        }
+      ]
+    },
+    "layout_128": {
+      "chunks": 111,
+      "indexed_tokens": 9859,
+      "hit1": 26,
+      "hit3": 29,
+      "unambiguous1": 26,
+      "mean_top_tokens": 70.5,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            2,
+            7,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            7,
+            2,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            12,
+            2,
+            7
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 20
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            3,
+            8,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 24
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            8,
+            3,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            13,
+            3,
+            8
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            6,
+            11,
+            1
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            3,
+            4,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            4,
+            3,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            6,
+            7,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            7,
+            6,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 52
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            1,
+            7,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 124
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            2,
+            5,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            4,
+            7,
+            1
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            5,
+            2,
+            9
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 126
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            7,
+            8,
+            1
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 90
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            9,
+            2,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            3,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 12
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            3,
+            1,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 12
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            3,
+            2,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": false,
+          "conflicts": [],
+          "clean": false,
+          "hit3": true,
+          "tokens": 12
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            12,
+            24,
+            25
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 119
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            37,
+            24,
+            25
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 107
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            61,
+            24,
+            25
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 111
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            7,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 119
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            44,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 107
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            50,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 111
+        }
+      ]
+    },
+    "layout_256": {
+      "chunks": 70,
+      "indexed_tokens": 9089,
+      "hit1": 29,
+      "hit3": 29,
+      "unambiguous1": 29,
+      "mean_top_tokens": 102.1,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            2,
+            7,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            7,
+            2,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            12,
+            2,
+            7
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 20
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            3,
+            8,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 24
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            8,
+            3,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            13,
+            3,
+            8
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            6,
+            11,
+            1
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            3,
+            4,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            4,
+            3,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            6,
+            7,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            7,
+            6,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 52
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            1,
+            4,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 124
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            4,
+            1,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 126
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            8,
+            2,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            3,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 44
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            1,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 45
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            2,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 46
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            7,
+            33,
+            13
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            18,
+            33,
+            13
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            28,
+            33,
+            13
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 249
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            5,
+            33,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            21,
+            33,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            23,
+            33,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 248
+        }
+      ]
+    },
+    "layout_512": {
+      "chunks": 54,
+      "indexed_tokens": 8785,
+      "hit1": 29,
+      "hit3": 29,
+      "unambiguous1": 29,
+      "mean_top_tokens": 155.8,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            2,
+            7,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            7,
+            2,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            12,
+            2,
+            7
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 20
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            3,
+            8,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 24
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            8,
+            3,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            13,
+            3,
+            8
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            6,
+            11,
+            1
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            3,
+            4,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            4,
+            3,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            6,
+            7,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            7,
+            6,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 52
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            1,
+            4,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 124
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            4,
+            1,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 126
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            8,
+            2,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            3,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 44
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            1,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 45
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            2,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 46
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            5,
+            17,
+            13
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 499
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            10,
+            17,
+            13
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 503
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            15,
+            17,
+            13
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 502
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            4,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 499
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            11,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 503
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            13,
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 502
+        }
+      ]
+    },
+    "layout_256_ids": {
+      "chunks": 70,
+      "indexed_tokens": 9089,
+      "hit1": 29,
+      "hit3": 29,
+      "unambiguous1": 29,
+      "mean_top_tokens": 102.1,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            2,
+            7,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            7,
+            2,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            12,
+            2,
+            7
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 20
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            3,
+            8,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 24
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            8,
+            3,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            13,
+            3,
+            8
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            6,
+            11,
+            1
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            3,
+            4,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            4,
+            3,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            6,
+            7,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            7,
+            6,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 52
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            1,
+            4,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 124
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            4,
+            1,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 126
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            8,
+            2,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            3,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 44
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            1,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 45
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            2,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 46
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            7
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            18
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            28
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 249
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            21
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            23
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 248
+        }
+      ]
+    },
+    "layout_256_ids_context": {
+      "chunks": 70,
+      "indexed_tokens": 9089,
+      "hit1": 29,
+      "hit3": 29,
+      "unambiguous1": 29,
+      "mean_top_tokens": 102.1,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            2,
+            7,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 18
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            7,
+            2,
+            12
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 19
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            12,
+            2,
+            7
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 20
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            3,
+            8,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 24
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            8,
+            3,
+            13
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            13,
+            3,
+            8
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 26
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            6,
+            11,
+            1
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 25
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0,
+            1,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            1,
+            0,
+            2
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 67
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            3,
+            4,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            4,
+            3,
+            5
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 68
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            6,
+            7,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            7,
+            6,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 69
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 52
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            1,
+            4,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 124
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            2,
+            5,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 123
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            4,
+            1,
+            7
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 127
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            5,
+            2,
+            8
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 126
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            7,
+            1,
+            4
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 129
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            8,
+            2,
+            5
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 128
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            3,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 44
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            1,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 45
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            2,
+            3,
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 46
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            7
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            18
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            28
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 249
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            5
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            21
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 239
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            23
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 248
+        }
+      ]
+    },
+    "fixed_4096_512_ids": {
+      "chunks": 5,
+      "indexed_tokens": 9296,
+      "hit1": 29,
+      "hit3": 29,
+      "unambiguous1": 1,
+      "mean_top_tokens": 1604.5,
+      "results": [
+        {
+          "file": "review.pptx",
+          "query": "Taipei orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "624",
+            "405",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung orders 訂單",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "493",
+            "624",
+            "999"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taipei on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "95.6%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "97.1%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Kaohsiung on time 準時率",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "98.4%",
+            "95.6%"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "review.pptx",
+          "query": "Taichung revenue 營收",
+          "top": [
+            0
+          ],
+          "top_file": "review.pptx",
+          "hit": true,
+          "conflicts": [
+            "1,248,000",
+            "810,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 344
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei standard purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "80,000",
+            "30,000",
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taipei emergency purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "35,000",
+            "70,000",
+            "60,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung standard purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "70,000",
+            "35,000",
+            "25,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "30,000",
+            "80,000",
+            "60,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung standard purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "60,000",
+            "30,000",
+            "35,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Kaohsiung emergency purchases approval limit",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "25,000",
+            "70,000",
+            "80,000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "procurement.docx",
+          "query": "Taichung emergency deadline timetable",
+          "top": [
+            0
+          ],
+          "top_file": "procurement.docx",
+          "hit": true,
+          "conflicts": [
+            "12 hours",
+            "24 hours"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 583
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei inbound inspection hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "70 minutes",
+            "45 minutes",
+            "50 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taipei return handling hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "40 minutes",
+            "75 minutes",
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung inbound inspection hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "75 minutes",
+            "40 minutes",
+            "50 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Taichung return handling hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "45 minutes",
+            "70 minutes",
+            "80 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung inbound inspection hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "80 minutes",
+            "40 minutes",
+            "45 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "field-guide.pdf",
+          "query": "Kaohsiung return handling hold minutes",
+          "top": [
+            0
+          ],
+          "top_file": "field-guide.pdf",
+          "hit": true,
+          "conflicts": [
+            "50 minutes",
+            "70 minutes",
+            "75 minutes"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 882
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taipei gross profit TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "235000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Taichung gross profit TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "176000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "Kaohsiung gross profit TWD",
+          "top": [
+            0,
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "388000",
+            "235000"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1042 invoice TWD",
+          "top": [
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "11115",
+            "10091"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2055 invoice TWD",
+          "top": [
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "12165",
+            "11115"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3049 invoice TWD",
+          "top": [
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [],
+          "clean": true,
+          "hit3": true,
+          "tokens": 3391
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-1017 cost TWD",
+          "top": [
+            0
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "8495",
+            "7587"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 4096
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-2080 cost TWD",
+          "top": [
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "6333"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 3391
+        },
+        {
+          "file": "sales.xlsx",
+          "query": "NP-3006 cost TWD",
+          "top": [
+            1
+          ],
+          "top_file": "sales.xlsx",
+          "hit": true,
+          "conflicts": [
+            "6333"
+          ],
+          "clean": false,
+          "hit3": true,
+          "tokens": 3391
+        }
+      ]
+    }
+  }
+}

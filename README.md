@@ -306,6 +306,52 @@ with read_workbook("orders.xlsx") as book:
 Bounded by `WorkbookLimits` (rows, cells, size, time, ...). Details:
 [Spreadsheets as typed tables](https://luisleo526.github.io/doc2mark/workbook.html).
 
+## Layout and retrieval
+
+Use the opt-in layout reader for a PDF, DOCX, PPTX or XLSX file. Existing Markdown
+and `get_chunks()` calls keep their current behavior. No OCR is invoked by default.
+
+```python
+from doc2mark import read_layout
+import tiktoken
+
+graph = read_layout("eval/layout/files/procurement.docx")
+encoder = tiktoken.encoding_for_model("gpt-4o")
+def tokens(text):
+    return len(encoder.encode(text, disallowed_special=()))
+
+chunks = graph.chunks(max_size=256, measure=tokens)
+for chunk in chunks:
+    print(chunk.text, chunk.sources)
+if chunks:
+    # In a retriever, replace 0 with a matched index from this document version.
+    evidence = graph.context(chunks, 0, max_size=512, measure=tokens)
+```
+
+Install `doc2mark[tokenizers]` to use the example tokenizer. Without a measure,
+the budget counts Unicode characters. Chunk text includes the heading path.
+Keep the graph and chunk-to-block mappings together under a versioned document
+key. Chunk ordinals are local to the extraction options and source version.
+
+- PDF uses displayed page coordinates in points where available. A second pass
+  groups aligned columns under parallel headings when there is enough prose.
+- DOCX retains section and body block numbers. Page hints come from explicit
+  breaks. `render_word=True` opts into local LibreOffice rendering and adds
+  page citations only for unique text matches. Rendering can differ from Word.
+- PPTX preserves explicit groups, chart series and connected shapes. Coordinates
+  are unrotated. Speaker notes require `include_notes=True` and stay outside
+  retrieval. This reader does not reconstruct SmartArt or master backgrounds.
+- XLSX groups visible table rows with headers. Formula references and chart
+  ranges are metadata. Cached values are read as stored, never recalculated.
+  Names and external references are not resolved. Hidden cells are not an
+  access control mechanism. Protect the graph as you would the original file.
+  Large workbooks are materialized in memory. Use `read_workbook()` for streaming.
+- Markdown tables repeat the header when it fits. Extremely long individual
+  rows and HTML tables can split inside a cell. Scans require a supplied OCR
+  provider and may only have page-level coordinates.
+
+See the [fixture set and retrieval evaluation](eval/layout/README.md).
+
 ## OCR
 
 ```python

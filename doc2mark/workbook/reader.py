@@ -50,7 +50,7 @@ _MAX_LINK_CELLS = 10_000  # a hyperlink over a larger range is given to its firs
 
 
 def read_workbook(source: Source, *, limits: Optional[WorkbookLimits] = None,
-                  filename: Optional[str] = None) -> Workbook:
+                  filename: Optional[str] = None, include_formulas: bool = False) -> Workbook:
     """Read a spreadsheet as typed tables.
 
     Args:
@@ -58,6 +58,7 @@ def read_workbook(source: Source, *, limits: Optional[WorkbookLimits] = None,
             ``.xlsm``, ``.xls`` (converted by LibreOffice first), ``.csv`` and ``.tsv``. The format comes from
             the extension of the path, of ``filename`` or of the stream's ``name``, else from the content.
         limits: bounds on the work the file may cause (:class:`WorkbookLimits`; its defaults when None).
+        include_formulas: expose worksheet formulas by cell address, including cached ones.
         filename: the file's name, when ``source`` is a stream or bytes.
 
     Returns:
@@ -84,6 +85,7 @@ def read_workbook(source: Source, *, limits: Optional[WorkbookLimits] = None,
             if fmt == "xls":
                 stream = _from_xls(stream, clock, closers)
             book = _XlsxBook(stream, limits, clock, state)
+            book.include_formulas = include_formulas
             closers.append(book.close)
             sheets = book.read()
         closers.append(state.close)
@@ -550,6 +552,7 @@ class _XlsxBook:
         self.styles = Styles()
         self.cells: Optional[CellReader] = None
         self._sources: List[_SheetSource] = []
+        self.include_formulas = False
 
     def close(self) -> None:
         for source in self._sources:
@@ -606,6 +609,7 @@ class _XlsxBook:
     def _worksheet(self, index: int, name: str, state: str, part: str):
         limits, clock, budget = self.limits, self.clock, self.budget
         grid, hidden_rows, samples, placed = Grid(), [], [], []
+        formulas = {}
         kind, pictures = self.cells.kind, self.cells.pictures
         with self.package.open(part) as stream:
             xml = SheetXml(stream, part, clock, limits)
@@ -617,6 +621,9 @@ class _XlsxBook:
                 codes = []
                 with typed_errors(part):
                     for column, ctype, style, text, formula in cells:
+                        if self.include_formulas and formula is not None:
+                            budget.add("annotations", 1, "max_annotations")
+                            formulas[f"{get_column_letter(column)}{number}"] = _formula(formula)
                         found = kind(ctype, style, text, formula)
                         if found:
                             codes.append(column << 4 | found)
@@ -657,7 +664,7 @@ class _XlsxBook:
                       hidden_rows=tuple(row for row in hidden_rows if row <= last_row),
                       hidden_columns=tuple(get_column_letter(column) for column in hidden_columns),
                       merges=tuple(xml.merges), images=tuple(images), charts=tuple(charts), tables=tables,
-                      links=sheet_links, comments=sheet_comments)
+                      links=sheet_links, comments=sheet_comments, formulas=formulas)
         return sheet, headers
 
     def _chartsheet(self, index: int, name: str, state: str, part: str) -> Sheet:
