@@ -28,6 +28,8 @@ from doc2mark.core.base import (
 # Main imports
 from doc2mark.core.loader import UnifiedDocumentLoader
 from doc2mark.layout import DocumentGraph, LayoutChunk, read_layout
+from doc2mark.contextual import (ContextualRecord, build_context_requests, iter_contextual_records,
+                                  iter_spreadsheet_chunks, split_table_text, iter_native_sections, render_fields)
 from doc2mark.ocr.base import OCRProvider, OCRConfig, OCRFactory, Task
 from doc2mark.ocr import OCR
 from doc2mark.ocr.schema import OCRPage, RawExtraction, Interpretation
@@ -53,6 +55,8 @@ from doc2mark.workbook import (
 
 __all__ = [
     'DocumentGraph', 'LayoutChunk', 'read_layout',
+    'ContextualRecord', 'build_context_requests', 'iter_contextual_records', 'iter_spreadsheet_chunks', 'split_table_text',
+    'iter_native_sections', 'render_fields',
     # Main class
     'UnifiedDocumentLoader',
 

@@ -34,3 +34,21 @@ The four committed documents suffice for scoring. To regenerate equivalent files
 ## Integrating retrieval
 
 Index child chunks with source file version, layout version, tokenizer, settings, permissions and source positions. Keep the original graph available for bounded expansion and highlighting. Search exact IDs and multilingual semantic candidates in parallel. Apply the same authorization and document-version filters before retrieving neighbors. Compare equal answer-context budgets and inspect mismatched sources and distractors. Stage a new index separately for replay and rollback. Recalculate indexing and contextualization estimates from the same chunk plan used by the worker.
+
+## Excel scale and contextual evidence
+
+```sh
+python eval/layout/excel_scale.py 100000
+python eval/layout/package.py North-Pier-benchmark.zip
+```
+
+The scale script generates four temporary workbooks and verifies real extraction.
+It checks every row number and repeated header on a long sheet, repeated labels on
+two merged years, every field in a 101-column sheet and reconstruction of an
+oversized note. The streaming path scans workbook structure first and buffers a
+limited number of row chunks. It does not render charts or run OCR.
+
+The archive also contains `context/` with sample target and neighbor text and
+references to related visual blocks. The target and its neighboring text are
+inputs for an optional contextualizer. Their budgets are separate. No generated
+context, model output, image bytes or external credentials are included.

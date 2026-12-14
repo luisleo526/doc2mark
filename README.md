@@ -345,12 +345,46 @@ key. Chunk ordinals are local to the extraction options and source version.
   ranges are metadata. Cached values are read as stored, never recalculated.
   Names and external references are not resolved. Hidden cells are not an
   access control mechanism. Protect the graph as you would the original file.
-  Large workbooks are materialized in memory. Use `read_workbook()` for streaming.
+  Large graphs are materialized in memory. Use `iter_spreadsheet_chunks()` or
+  `read_workbook()` for incremental row processing.
 - Markdown tables repeat the header when it fits. Extremely long individual
   rows and HTML tables can split inside a cell. Scans require a supplied OCR
   provider and may only have page-level coordinates.
 
 See the [fixture set and retrieval evaluation](eval/layout/README.md).
+
+### Prepare contextual retrieval inputs
+
+```python
+from doc2mark import iter_contextual_records, iter_spreadsheet_chunks
+
+rows = iter_spreadsheet_chunks("eval/layout/files/sales.xlsx", max_size=1200)
+for record in iter_contextual_records(rows, window=1, chunk_size=1200, context_size=2400):
+    print(record.chunk.sources, record.chunk.text)
+    # record.request() returns the document window and the original target.
+```
+
+For typed workbook rows, index the repeated labels directly when they already
+describe the records. On wide inputs each fragment carries its own field names.
+Long values repeat the source cell and field name. If the budget cannot fit the
+label and a character, the splitter raises instead of emitting an unlabelled value.
+Merged bands with repeated subheaders and numeric observations can yield a
+two-level label. This heuristic applies only to layout extraction. For data
+imports use the original typed reader.
+
+For a document with charts or pictures, pass a graph from `read_layout` to
+`iter_contextual_records`. The `media` field holds locators for linked visual
+evidence. The caller resolves these references under its own access controls.
+Images with no text or caption remain in the graph for separate visual indexing.
+Only materialized graph mode associates charts with table chunks. The iterator
+does not compute vectors, invoke a model, or store documents.
+
+Use `build_context_requests` for a target slice from a single authorized document.
+String inputs preserve a symmetric neighbor window. Layout chunks restrict it to
+the source, parent and page or table. `split_table_text` handles pipe tables
+already rendered in Markdown and accepts a fallback for prose. HTML and legacy
+formats still use the caller's splitter. `iter_native_sections` reads extracted
+items without another parse. `render_fields` labels fields selected by the caller.
 
 ## OCR
 

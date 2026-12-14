@@ -143,7 +143,22 @@ class DocumentGraph:
             lines.clear()
             members.clear()
 
-        for b in self.blocks:
+        from itertools import groupby
+        from doc2mark.contextual import _row_chunks
+
+        def ordered():
+            for grid_id, group in groupby(
+                self.blocks, key=lambda b: b.parent if b.kind == "row" else None
+            ):
+                if grid_id is None:
+                    yield from group
+                    continue
+                flush()
+                for chunk in _row_chunks(lookup[grid_id], group, max_size, measure, pack_rows):
+                    chunk.index = len(chunks)
+                    chunks.append(chunk)
+
+        for b in ordered():
             if not b.text or b.id in attached or b.kind in {"notes", "header", "footer"}:
                 continue
             if (
@@ -159,10 +174,7 @@ class DocumentGraph:
                 b.source.get("sheet"),
                 b.kind if b.kind in {"table", "chart", "image"} else None,
             )
-            compact = (
-                b.kind == "row" and pack_rows and lookup[b.parent].attributes.get("row_count", 0) > 12
-            )
-            isolate = b.kind == "table" or (b.kind == "row" and not compact) or b.id in captions
+            isolate = b.kind == "table" or b.id in captions
             if key != previous or isolate:
                 flush()
             previous = key
@@ -180,15 +192,6 @@ class DocumentGraph:
                 if measure(heading + "\n" + b.text[:1]) > max_size:
                     heading = caption
             text = b.text
-            if compact:
-                header = " | ".join(lookup[b.parent].attributes["columns"])
-                context = "\n".join(filter(None, [heading, header]))
-                line = " | ".join(b.attributes["values"])
-                if measure(context + "\n" + line) <= max_size:
-                    heading, text = context, line
-                else:
-                    flush()
-                    isolate = True
             # Split Markdown tables by complete rows and repeat their header.
             rows = text.splitlines()
             if b.kind == "table" and len(rows) > 2 and re.fullmatch(r"[ |:\-]+", rows[1]):
@@ -247,17 +250,21 @@ def _split(text, prefix, budget, measure):
         text = text[low:]
 
 
+def _digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for data in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(data)
+    return h.hexdigest()
+
+
 def read_layout(path, *, ocr=None, include_notes=False, render_word=False) -> DocumentGraph:
     """Read PDF, DOCX, PPTX or XLSX as ordered blocks with source locations."""
     path = Path(path)
     fmt = path.suffix.lower()
     if fmt not in {".pdf", ".docx", ".pptx", ".xlsx"}:
         raise UnsupportedFormatError(f"No layout reader for {fmt}")
-    h = hashlib.sha256()
-    with path.open("rb") as stream:
-        for data in iter(lambda: stream.read(1024 * 1024), b""):
-            h.update(data)
-    graph = DocumentGraph(path.name, h.hexdigest())
+    graph = DocumentGraph(path.name, _digest(path))
     if fmt == ".xlsx":
         _sheets(graph, path)
     elif fmt == ".pptx":
@@ -492,6 +499,8 @@ def _sheets(graph, path):
     from openpyxl.formula.tokenizer import TokenizerError
     from doc2mark.workbook import read_workbook
 
+    from doc2mark.contextual import _tables
+
     with read_workbook(path, include_formulas=True) as book:
         for sheet in book.sheets:
             if sheet.state != "visible":
@@ -507,65 +516,27 @@ def _sheets(graph, path):
             for table in sheet.tables:
                 if hidden.intersection(table.header_rows):
                     graph.warnings.append(f"Skipped hidden header: {sheet.name}!{table.range}")
-                    continue
-                cols = [(i, c) for i, c in enumerate(table.columns) if c.letter not in hidden_cols]
-                title = (
-                    ""
-                    if hidden_cols
-                    else " / ".join(t.text for t in table.title_rows if t.number not in hidden)
-                )
-                parent = graph.add(
-                    "grid",
-                    title,
-                    {"sheet": sheet.name, "range": table.range},
-                    root,
-                    columns=[c.name for _, c in cols],
-                    row_count=table.row_count,
-                )
-                for row in table.iter_rows():
-                    if row.hidden or row.number in hidden:
-                        continue
-                    cells, formulas, references, values = [], {}, {}, []
-                    for i, col in cols:
-                        addr = f"{col.letter}{row.number}"
-                        if col.name in row.filled_from and hidden_cell(row.filled_from[col.name]):
-                            values.append("")
+            for grid, entries in _tables(sheet, graph.digest):
+                grid.parent = root
+                graph.blocks.append(grid)
+                for row, addresses in entries:
+                    formulas, references = {}, {}
+                    for addr in addresses:
+                        if addr not in sheet.formulas:
                             continue
-                        val = row.values[i]
-                        values.append(
-                            str(val).replace("|", "\uff5c").replace("\n", " ") if val is not None else ""
-                        )
-                        if val is not None:
-                            cells.append(f"{col.name}: {val}")
-                        if addr in sheet.formulas:
-                            formula = sheet.formulas[addr]
-                            formulas[addr] = formula
-                            if val is None:
-                                cells.append(f"{col.name}: [no cached result]")
-                                values[-1] = "[no cached result]"
-                            if formula:
-                                try:
-                                    references[addr] = [
-                                        t.value
-                                        for t in Tokenizer(formula).items
-                                        if t.type == "OPERAND" and t.subtype == "RANGE"
-                                    ]
-                                except (TokenizerError, IndexError):
-                                    graph.warnings.append(f"Unparsed formula: {sheet.name}!{addr}")
-                    if cells:
-                        loc = {
-                            "sheet": sheet.name,
-                            "range": f"{cols[0][1].letter}{row.number}:{cols[-1][1].letter}{row.number}",
-                        }
-                        graph.add(
-                            "row",
-                            " | ".join(cells),
-                            loc,
-                            parent,
-                            formulas=formulas,
-                            references=references,
-                            values=values,
-                        )
+                        formula = sheet.formulas[addr]
+                        formulas[addr] = formula
+                        if formula:
+                            try:
+                                references[addr] = [
+                                    t.value
+                                    for t in Tokenizer(formula).items
+                                    if t.type == "OPERAND" and t.subtype == "RANGE"
+                                ]
+                            except (TokenizerError, IndexError):
+                                graph.warnings.append(f"Unparsed formula: {sheet.name}!{addr}")
+                    row.attributes.update(formulas=formulas, references=references)
+                    graph.blocks.append(row)
             for picture in sheet.images:
                 if picture.from_cell and hidden_cell(picture.from_cell):
                     continue
